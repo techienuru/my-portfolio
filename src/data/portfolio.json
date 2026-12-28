@@ -1,0 +1,151 @@
+{
+  "profile": {
+    "name": "Nurudeen Ibrahim Shehu",
+    "handle": "Techienuru",
+    "location": "Abuja / Nasarawa, Nigeria",
+    "email": "ibrahimnurudeenshehu1447@gmail.com",
+    "photo": "/assets/profile-photo.jpeg",
+    "bio": "Frontend Developer and AI Automation Engineer building practical web experiences and intelligent workflows.",
+    "familyFunFact": "Family calls me the tech guru. I have been fixing their phones since secondary school.",
+    "socialLinks": [
+      { "label": "GitHub", "url": "https://github.com/techienuru" },
+      { "label": "LinkedIn", "url": "https://linkedin.com/in/ibrahim-nurudeen-375b55267" },
+      { "label": "X", "url": "https://x.com/techienuru" },
+      { "label": "Instagram", "url": "https://www.instagram.com/techienuru" },
+      { "label": "WhatsApp", "url": "https://wa.me/2348062585624" }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "customer-issue-tracker",
+      "title": "Customer Issue Tracker & Escalation System",
+      "type": "Automation",
+      "summary": "AI ticket triage, SLA-aware routing, and duplicate detection for customer support.",
+      "impact": "Saves 10+ hours of manual triage per week.",
+      "tools": ["n8n", "Make", "Airtable", "Zendesk", "Gmail", "Twilio"],
+      "image": "/assets/project-screenshots/ai-automation/Workflow Shot - Customer Issue Tracker & Escalation System.png",
+      "demoUrl": "https://drive.google.com/file/d/1oyKDf20A7-A3wvlkuG03Rg8reix1Yj6j/view?usp=drive_link",
+      "documentationUrl": "https://docs.google.com/document/d/1GoamrVEZRPIFDYYySTiOaVNKdgOk_i2oHlF8B1BfCTU/edit?usp=drive_link"
+    },
+    {
+      "slug": "social-media-monitoring",
+      "title": "Social Media Monitoring & Alerts",
+      "type": "Automation",
+      "summary": "Classifies brand mentions and sends alerts while logging results to spreadsheets and Airtable.",
+      "tools": ["n8n", "Slack", "Telegram", "Google Sheets", "Airtable"],
+      "image": "/assets/project-screenshots/ai-automation/Workflow Shot - Customer Issue Tracker & Escalation System.png",
+      "demoUrl": "https://drive.google.com/file/d/1qNNN9eMw0oYQdpU1GwyBXTHp58L76cdO/view?usp=drive_link",
+      "documentationUrl": "https://docs.google.com/document/d/1Sb4gHydX-URi5OOexH1VW1x44FN0G6R7RdzdkwaYGnI/edit?usp=drive_link"
+    },
+    {
+      "slug": "employee-pto-management",
+      "title": "Automated Employee PTO Management",
+      "type": "Automation",
+      "summary": "Automates leave balance tracking, manager approvals, and employee notifications.",
+      "tools": ["Airtable"],
+      "image": "/assets/project-screenshots/ai-automation/Workflow shot - Employee PTO System.png",
+      "demoUrl": "https://drive.google.com/file/d/1G33zfw6wZQF431SkIygYXG_LmwROEJxF/view?usp=drive_link",
+      "documentationUrl": "https://docs.google.com/document/d/15ZnqBM6gx66S20GXGvDCVSXFPYHBVB_UTvdB69tKcFM/edit?usp=drive_link"
+    },
+    {
+      "slug": "crypto-price-monitoring",
+      "title": "Crypto Price Monitoring System",
+      "type": "Automation",
+      "summary": "Tracks Bitcoin price movements, identifies trending coins, sends email alerts, and logs activity.",
+      "tools": ["Make", "CoinGecko API", "Gmail", "Airtable"],
+      "image": "/assets/project-screenshots/ai-automation/Worklow Shot - Automated Crypto Price Monitoring System.png",
+      "demoUrl": "https://drive.google.com/file/d/17Tf95lJY-JCICC7jC2AbiizWIoiAlVJW/view?usp=drive_link",
+      "documentationUrl": "https://docs.google.com/document/d/1wkzFUbIhe5A5bVYKP_7op85L9VXDau3hOEa7vSpbvkI/edit?usp=drive_link"
+    },
+    {
+      "slug": "projecthub",
+      "title": "ProjectHub.ng",
+      "type": "Fullstack",
+      "summary": "Co-engineered an academic platform for Nasarawa State University and built its AI-powered topic generator across 35+ departments and 8 faculties.",
+      "impact": "Generated ₦100,000+ with a 100% supervisor approval rate for AI-generated topics.",
+      "tools": ["AI integrations", "Paystack"],
+      "image": "/assets/project-screenshots/software-dev/Project Shot - Projecthub.png",
+      "liveUrl": "https://www.projecthub.ng",
+      "repositoryUrl": "https://github.com/Ibn-muaz/projecthub"
+    },
+    {
+      "slug": "ai-quiz-app",
+      "title": "AI-powered Quiz App",
+      "type": "Frontend",
+      "summary": "A quiz app with AI hints, multilingual translation, and PDF-to-quiz generation.",
+      "tools": ["React", "Bootstrap", "Open Trivia API", "Hugging Face"],
+      "image": "/assets/project-screenshots/software-dev/Project Shot - Quiz App.png",
+      "liveUrl": "https://quiz-app-beige-ten-68.vercel.app",
+      "repositoryUrl": "https://github.com/techienuru/QuizApp"
+    },
+    {
+      "slug": "cinetechnuru",
+      "title": "CineTechNuru",
+      "type": "Fullstack",
+      "summary": "A movie recommendation app that learns preferences from ratings.",
+      "impact": "Reduced user search time by 60%; 10+ monthly active users.",
+      "tools": [],
+      "image": "/assets/project-screenshots/software-dev/Project Shot - Cinetechnuru.png",
+      "liveUrl": "https://cinetechnuru.vercel.app",
+      "repositoryUrl": "https://github.com/techienuru/Cinetechnuru"
+    },
+    {
+      "slug": "shurah-discounts",
+      "title": "Shurah Super Store Discount Feature",
+      "type": "Frontend",
+      "summary": "Discount management for a retail inventory app, with live POS discounts and audit trails.",
+      "impact": "Reduced manual reconciliation by 80%.",
+      "tools": [],
+      "image": "/assets/project-screenshots/software-dev/Project Shot - Shurah Web app.png",
+      "repositoryUrl": "https://github.com/techienuru/ShurahApp"
+    },
+    {
+      "slug": "unity-bookstore",
+      "title": "Unity Bookstore",
+      "type": "Fullstack",
+      "summary": "An e-commerce bookstore with payments, secure accounts, search, wishlists, and automated e-book delivery.",
+      "tools": ["Paystack", "JWT"],
+      "image": "/assets/project-screenshots/software-dev/Project Shot - Unity Bookstore.png",
+      "liveUrl": "http://unity-bookstore.infinityfreeapp.com",
+      "repositoryUrl": "https://github.com/techienuru/unityBookstore"
+    },
+    {
+      "slug": "learning-management-system",
+      "title": "Learning Management System",
+      "type": "Fullstack",
+      "summary": "A role-based learning platform for administrators, lecturers, and students.",
+      "impact": "Coordinated 15+ workflows and reduced manual course administration by 70%.",
+      "tools": [],
+      "image": "/assets/project-screenshots/software-dev/Project Shot - LMS.png",
+      "liveUrl": "http://learningms.infinityfreeapp.com",
+      "repositoryUrl": "https://github.com/techienuru/Learning-Management-Systems"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Dotmac Technology",
+      "role": "Frontend Developer Intern",
+      "period": "Mar 2026 – Present",
+      "location": "Garki, Abuja",
+      "highlights": [
+        "Restructured AI-generated pages, increasing user understanding by 70% and task completion speed by 50%.",
+        "Redesigned customer search, cutting search time by 60%.",
+        "Automated inventory receipt creation, saving 5+ hours monthly and reducing data-entry errors by 90%.",
+        "Built an admin-controlled announcements system, removing 10+ weekly developer requests."
+      ]
+    }
+  ],
+  "skills": {
+    "Frontend": ["React", "JavaScript", "Tailwind CSS", "Bootstrap", "HTML", "CSS", "Shadcn"],
+    "Backend": ["Node.js", "PHP", "Express.js"],
+    "Databases": ["MySQL", "MongoDB", "PostgreSQL"],
+    "Automation": ["Make", "n8n", "Zapier", "Airtable", "Vapi"],
+    "Other": ["REST APIs", "JWT", "Git", "AI integrations", "Responsive design", "OOP"]
+  },
+  "certifications": [
+    { "name": "8-month Full Stack Web Development Training", "issuer": "Darey.io", "date": "2025" },
+    { "name": "No-code/Low-code AI Automation Bootcamp", "issuer": "Loubby AI", "date": "Oct 2025" },
+    { "name": "3MTT Programme Certificate", "issuer": "Federal Ministry of Communication, Innovation and Digital Economy", "date": "Dec 2025" },
+    { "name": "Digital For All Challenge 2.0", "issuer": "Tech4Dev", "date": "Aug 2025" }
+  ]
+}

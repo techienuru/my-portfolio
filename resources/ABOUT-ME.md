@@ -51,18 +51,38 @@
 ## Projects
 
 ### Automation Projects
-1. **Customer Issue Tracker & Escalation System** — n8n/Make + Airtable + Zendesk + Gmail/Twilio. AI-powered ticket triage, SLA-aware routing, duplicate detection. Saves 10+ hours manual triage per week
+1. **Customer Issue Tracker & Escalation System** — n8n/Make + Airtable + Zendesk + Gmail/Twilio. AI-powered ticket triage, SLA-aware routing, duplicate detection. Saves 10+ hours manual triage per week.
+Live demo: https://drive.google.com/file/d/1oyKDf20A7-A3wvlkuG03Rg8reix1Yj6j/view?usp=drive_link 
+Technical docummentation: https://docs.google.com/document/d/1GoamrVEZRPIFDYYySTiOaVNKdgOk_i2oHlF8B1BfCTU/edit?usp=drive_link 
 2. **Social Media Monitoring & Alerts** — n8n. Classifies brand mentions positive/negative/neutral, alerts via Slack/Telegram, logs to Google Sheets and Airtable
+Live demo: https://drive.google.com/file/d/1qNNN9eMw0oYQdpU1GwyBXTHp58L76cdO/view?usp=drive_link 
+Technical docummentation: https://docs.google.com/document/d/1Sb4gHydX-URi5OOexH1VW1x44FN0G6R7RdzdkwaYGnI/edit?usp=drive_link 
 3. **Automated Employee PTO Management** — Airtable only. Automated leave balance tracking, manager approvals, employee notifications
+Live demo: https://drive.google.com/file/d/1G33zfw6wZQF431SkIygYXG_LmwROEJxF/view?usp=drive_link 
+Technical docummentation: https://docs.google.com/document/d/15ZnqBM6gx66S20GXGvDCVSXFPYHBVB_UTvdB69tKcFM/edit?usp=drive_link
 4. **Crypto Price Monitoring System** — Make.com + CoinGecko API. Tracks Bitcoin movements, identifies trending coins, alerts via Gmail, logs to Airtable
+Live demo: https://drive.google.com/file/d/17Tf95lJY-JCICC7jC2AbiizWIoiAlVJW/view?usp=drive_link 
+Technical docummentation: https://docs.google.com/document/d/1wkzFUbIhe5A5bVYKP_7op85L9VXDau3hOEa7vSpbvkI/edit?usp=drive_link
 
 ### Frontend / Fullstack Projects
 5. **ProjectHub.ng** — Co-engineered academic platform for Nasarawa State University and built its AI-powered topic generator across 35+ departments and 8 faculties. The platform includes Paystack payments. Generated ₦100,000+ and achieved a 100% supervisor approval rate.
-6. **AI-powered Quiz App (3MTT Knowledge Showcase)** — React + Bootstrap. Open Trivia API, Hugging Face Gemma (hints), mBART-50 (50+ language translation), PDF-to-quiz generation. Deployed on Vercel. GitHub: github.com/techienuru/QuizApp. Live: quiz-app-beige-ten-68.vercel.app
-7. **CineTechNuru** — Full-stack movie recommendation app. Smart preference tracking from ratings (≥3 stars), reducing user search time by 60%. 10+ monthly active users, 3.5+ average engagement
-8. **Shurah Super Store Discount Feature** — Engineered discount management into existing retail inventory app. Real-time POS discounts, automated audit trails, cashier accountability, reduced manual reconciliation by 80%
-9. **Unity Bookstore** — Full-stack e-commerce with Paystack, JWT auth, advanced search, wishlist, automated e-book delivery post-purchase
-10. **Learning Management System (LMS)** — Role-based system for Admin, Lecturer, Student. 15+ coordinated workflows, reduced manual course administration by 70%
+GitHub: https://github.com/Ibn-muaz/projecthub 
+Live: https://www.projecthub.ng
+6. **AI-powered Quiz App (3MTT Knowledge Showcase)** — React + Bootstrap. Open Trivia API, Hugging Face Gemma (hints), mBART-50 (50+ language translation), PDF-to-quiz generation. Deployed on Vercel. 
+GitHub: https://github.com/techienuru/QuizApp. 
+Live: https://quiz-app-beige-ten-68.vercel.app
+7. **CineTechNuru** — Full-stack movie recommendation app. Smart preference tracking from ratings (≥3 stars), reducing user search time by 60%. 10+ monthly active users, 3.5+ average engagement.
+GitHub: https://github.com/techienuru/Cinetechnuru 
+Live: https://cinetechnuru.vercel.app
+8. **Shurah Super Store Discount Feature** — Engineered discount management into existing retail inventory app. Real-time POS discounts, automated audit trails, cashier accountability, reduced manual reconciliation by 80%.
+GitHub: https://github.com/techienuru/ShurahApp 
+Live: Locally hosted
+9. **Unity Bookstore** — Full-stack e-commerce with Paystack, JWT auth, advanced search, wishlist, automated e-book delivery post-purchase.
+GitHub: https://github.com/techienuru/unityBookstore 
+Live: http://unity-bookstore.infinityfreeapp.com
+10. **Learning Management System (LMS)** — Role-based system for Admin, Lecturer, Student. 15+ coordinated workflows, reduced manual course administration by 70%.
+GitHub: https://github.com/techienuru/Learning-Management-Systems 
+Live: http://learningms.infinityfreeapp.com
 
 ---
 
