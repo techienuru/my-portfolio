@@ -1,5 +1,5 @@
 ## Personal Identity
-- **Full name:** Ibrahim Nurudeen Shehu
+- **Full name:** Nurudeen Ibrahim Shehu
 - **Online handle:** Techienuru
 - **Location:** Abuja / Nasarawa, Nigeria
 - **Personal CV site:** nurudeenshehu.cv
@@ -57,7 +57,7 @@
 4. **Crypto Price Monitoring System** — Make.com + CoinGecko API. Tracks Bitcoin movements, identifies trending coins, alerts via Gmail, logs to Airtable
 
 ### Frontend / Fullstack Projects
-5. **ProjectHub.ng** — Co-engineered academic platform for Nasarawa State University. AI topic generator across 35+ departments, 8 faculties, Paystack payments. Generated ₦100,000+, 100% supervisor approval rate. **You handled frontend only — not backend**
+5. **ProjectHub.ng** — Co-engineered academic platform for Nasarawa State University and built its AI-powered topic generator across 35+ departments and 8 faculties. The platform includes Paystack payments. Generated ₦100,000+ and achieved a 100% supervisor approval rate.
 6. **AI-powered Quiz App (3MTT Knowledge Showcase)** — React + Bootstrap. Open Trivia API, Hugging Face Gemma (hints), mBART-50 (50+ language translation), PDF-to-quiz generation. Deployed on Vercel. GitHub: github.com/techienuru/QuizApp. Live: quiz-app-beige-ten-68.vercel.app
 7. **CineTechNuru** — Full-stack movie recommendation app. Smart preference tracking from ratings (≥3 stars), reducing user search time by 60%. 10+ monthly active users, 3.5+ average engagement
 8. **Shurah Super Store Discount Feature** — Engineered discount management into existing retail inventory app. Real-time POS discounts, automated audit trails, cashier accountability, reduced manual reconciliation by 80%

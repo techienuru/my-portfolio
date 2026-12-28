@@ -2,7 +2,7 @@
 
 ## Goal
 
-Build a responsive public portfolio for Ibrahim Nurudeen Shehu that gives equal weight to frontend development and AI automation work. The dashboard and real automation workflow are intentionally deferred.
+Build a responsive public portfolio for Nurudeen Ibrahim Shehu that gives equal weight to frontend development and AI automation work. The dashboard and real automation workflow are intentionally deferred.
 
 ## Phase 0 — Content and Design Decisions
 
