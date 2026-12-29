@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { motion, useReducedMotion } from "framer-motion";
 import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
 
@@ -9,7 +11,6 @@ const modeCopy = {
     summary: "I turn complex product needs into approachable interfaces that help people get things done.",
     about: "I’m a Frontend Developer with experience improving ERP, CRM, and subscription products. At Dotmac Technology, I’ve made customer search faster, reduced data entry errors, and helped people understand AI-generated pages.",
     skillGroups: ["Frontend", "Backend", "Databases", "Other"],
-    projectTypes: ["Frontend", "Fullstack"],
   },
   automation: {
     title: "I make busy work simpler with automation.",
@@ -17,15 +18,17 @@ const modeCopy = {
     summary: "I connect tools and build practical workflows that reduce manual work and help teams respond faster.",
     about: "I’m an AI Automation Engineer who builds useful workflows with Make, n8n, Airtable, and connected business tools. My projects include AI-powered support ticket triage, social media alerts, employee leave management, and crypto price monitoring.",
     skillGroups: ["Automation", "Other", "Frontend"],
-    projectTypes: ["Automation"],
   },
 };
 
 export default function HomePage() {
   const { mode } = useMode();
-  const { profile, projects, experience, skills, certifications } = portfolio;
+  const { profile, projects, experience, skills, certifications, journey } = portfolio;
   const copy = modeCopy[mode];
-  const featuredProjects = projects.filter((project) => copy.projectTypes.includes(project.type)).slice(0, 4);
+  const [projectFilter, setProjectFilter] = useState(mode === "automation" ? "Automation" : "Frontend");
+  const shouldReduceMotion = useReducedMotion();
+  useEffect(() => setProjectFilter(mode === "automation" ? "Automation" : "Frontend"), [mode]);
+  const visibleProjects = projectFilter === "All" ? projects : projects.filter((project) => project.type === projectFilter);
 
   return (
     <main>
@@ -57,6 +60,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section-wrap content-section journey-section" id="journey">
+        <div className="section-heading"><p className="eyebrow">The path so far</p><h2>My tech journey</h2><p className="section-intro">From finding web development during school to building products and workflows with teams.</p></div>
+        <ol className="journey-list">
+          {journey.map((milestone, index) => (
+            <motion.li
+              className="journey-item"
+              key={`${milestone.period}-${milestone.title}`}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.35, delay: index * 0.06 }}
+            >
+              <span className="journey-marker" aria-hidden="true" />
+              <p className="journey-period">{milestone.period}</p>
+              <h3>{milestone.title}</h3>
+              <p>{milestone.description}</p>
+            </motion.li>
+          ))}
+        </ol>
+      </section>
+
       <section className="section-wrap content-section" id="experience">
         <div className="section-heading"><p className="eyebrow">Experience</p><h2>Where I’ve made a difference</h2></div>
         <div className="experience-list">
@@ -78,12 +102,22 @@ export default function HomePage() {
       </section>
 
       <section className="section-wrap content-section project-preview" id="projects">
-        <div className="section-heading"><p className="eyebrow">Selected work · {mode === "frontend" ? "Frontend" : "Automation"}</p><h2>Projects built to be useful</h2></div>
+        <div className="section-heading"><p className="eyebrow">Proof of work</p><h2>Projects built to be useful</h2><p className="section-intro">Browse all work or narrow the list by project type.</p></div>
+        <div className="project-filters" role="group" aria-label="Filter projects by type">
+          {["All", "Frontend", "Automation", "Fullstack"].map((filter) => <button type="button" key={filter} aria-pressed={projectFilter === filter} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === "All" ? projects.length : projects.filter((project) => project.type === filter).length}</span></button>)}
+        </div>
         <div className="project-grid">
-          {featuredProjects.map((project) => (
+          {visibleProjects.map((project) => (
             <article className="project-card" key={project.slug}>
               <img src={project.image} alt={`${project.title} project screenshot`} loading="lazy" />
               <div className="project-card-copy"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.summary}</p>
+                {project.tools.length > 0 && <ul className="project-tool-list" aria-label="Tools used">{project.tools.slice(0, 4).map((tool) => <li key={tool}>{tool}</li>)}{project.tools.length > 4 && <li>+{project.tools.length - 4}</li>}</ul>}
+                <div className="project-card-links">
+                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live project ↗</a>}
+                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">Demo ↗</a>}
+                  {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noreferrer">Source ↗</a>}
+                  {project.documentationUrl && <a href={project.documentationUrl} target="_blank" rel="noreferrer">Docs ↗</a>}
+                </div>
                 <Link className="text-link" to={`/projects/${project.slug}`}>View case study <span aria-hidden="true">→</span></Link>
               </div>
             </article>

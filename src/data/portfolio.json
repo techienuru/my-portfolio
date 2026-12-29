@@ -15,6 +15,33 @@
       { "label": "WhatsApp", "url": "https://wa.me/2348062585624" }
     ]
   },
+  "journey": [
+    {
+      "period": "2020–2024",
+      "title": "Computer Science and a new direction",
+      "description": "Earned a B.Sc. in Computer Science at Nasarawa State University Keffi with a 4.29/5.00 GPA. A year-three IT placement introduced me to web development and changed how I saw the course."
+    },
+    {
+      "period": "2025",
+      "title": "Build the full-stack foundation",
+      "description": "Completed eight months of full-stack web development training with Darey.io and the Digital For All Challenge 2.0."
+    },
+    {
+      "period": "Oct 2025",
+      "title": "Move into workflow automation",
+      "description": "Completed Loubby AI’s no-code and low-code automation bootcamp, then built workflows for support triage, employee time off, crypto alerts, and social media monitoring."
+    },
+    {
+      "period": "2026",
+      "title": "Build products with real users in mind",
+      "description": "Joined Dotmac Technology as a System Administrator and Frontend Developer Intern, co-engineered ProjectHub.ng, and built its AI-powered project-topic generator."
+    },
+    {
+      "period": "Oct–Dec 2026",
+      "title": "Ship work with product teams",
+      "description": "Built products during the HNG Tech internship and contributed the attendee registration API for the Nigeria Disability Tech Summit."
+    }
+  ],
   "projects": [
     {
       "slug": "customer-issue-tracker",
@@ -22,6 +49,11 @@
       "type": "Automation",
       "summary": "AI ticket triage, SLA-aware routing, and duplicate detection for customer support.",
       "impact": "Saves 10+ hours of manual triage per week.",
+      "caseStudy": {
+        "challenge": "Support requests arrive through forms, email, and social channels. Sorting them by hand takes time and can put response targets at risk.",
+        "approach": "Built an n8n and Make workflow that collects messages, uses AI to identify order numbers and priority, routes tickets to Zendesk with SLA-aware assignment and escalation, and detects duplicates. Airtable tracks the work, with Gmail and Twilio notifications.",
+        "outcome": "The workflow saves more than 10 hours of manual triage per user each week and helps prevent missed SLAs."
+      },
       "tools": ["n8n", "Make", "Airtable", "Zendesk", "Gmail", "Twilio"],
       "image": "/assets/project-screenshots/ai-automation/Workflow Shot - Customer Issue Tracker & Escalation System.png",
       "demoUrl": "https://drive.google.com/file/d/1oyKDf20A7-A3wvlkuG03Rg8reix1Yj6j/view?usp=drive_link",
@@ -32,6 +64,11 @@
       "title": "Social Media Monitoring & Alerts",
       "type": "Automation",
       "summary": "Classifies brand mentions and sends alerts while logging results to spreadsheets and Airtable.",
+      "caseStudy": {
+        "challenge": "Teams need to notice negative public mentions quickly while keeping a reliable record of brand conversations.",
+        "approach": "Built an n8n workflow that fetches recent keyword mentions, classifies them as positive, neutral, or negative, alerts the team through Slack or Telegram, saves positive mentions to Airtable, and logs every post to Google Sheets.",
+        "outcome": "The workflow gives the team timely alerts and an auditable record that can support later reporting."
+      },
       "tools": ["n8n", "Slack", "Telegram", "Google Sheets", "Airtable"],
       "image": "/assets/project-screenshots/ai-automation/Workflow Shot - Customer Issue Tracker & Escalation System.png",
       "demoUrl": "https://drive.google.com/file/d/1qNNN9eMw0oYQdpU1GwyBXTHp58L76cdO/view?usp=drive_link",
@@ -62,6 +99,11 @@
       "title": "ProjectHub.ng",
       "type": "Fullstack",
       "summary": "Co-engineered an academic platform for Nasarawa State University and built its AI-powered topic generator across 35+ departments and 8 faculties.",
+      "caseStudy": {
+        "challenge": "Students needed a clearer way to discover relevant project materials and shape topic ideas around their department and interests.",
+        "approach": "Co-engineered the ProjectHub.ng academic platform and built its AI-powered topic generator for more than 35 departments across 8 faculties. The wider platform also supports curated project browsing, student dashboards, secure downloads, and Paystack payments.",
+        "outcome": "The topic generator served 20+ final-year students and achieved 100% supervisor and coordinator approval. ProjectHub.ng generated over ₦100,000."
+      },
       "impact": "Generated ₦100,000+ with a 100% supervisor approval rate for AI-generated topics.",
       "tools": ["AI integrations", "Paystack"],
       "image": "/assets/project-screenshots/software-dev/Project Shot - Projecthub.png",
@@ -73,6 +115,11 @@
       "title": "AI-powered Quiz App",
       "type": "Frontend",
       "summary": "A quiz app with AI hints, multilingual translation, and PDF-to-quiz generation.",
+      "caseStudy": {
+        "challenge": "Learners need practice material that can adapt to their understanding, language, and the documents they already use.",
+        "approach": "Built a React and Bootstrap quiz app with AI-generated hints, translation across 50+ languages, and quiz generation from uploaded PDFs or documents.",
+        "outcome": "The app combines practice, hints, translation, and question generation in one learning experience."
+      },
       "tools": ["React", "Bootstrap", "Open Trivia API", "Hugging Face"],
       "image": "/assets/project-screenshots/software-dev/Project Shot - Quiz App.png",
       "liveUrl": "https://quiz-app-beige-ten-68.vercel.app",
@@ -84,7 +131,7 @@
       "type": "Fullstack",
       "summary": "A movie recommendation app that learns preferences from ratings.",
       "impact": "Reduced user search time by 60%; 10+ monthly active users.",
-      "tools": [],
+      "tools": ["React", "Vite", "Tailwind CSS", "React Router", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT"],
       "image": "/assets/project-screenshots/software-dev/Project Shot - Cinetechnuru.png",
       "liveUrl": "https://cinetechnuru.vercel.app",
       "repositoryUrl": "https://github.com/techienuru/Cinetechnuru"
@@ -95,7 +142,7 @@
       "type": "Frontend",
       "summary": "Discount management for a retail inventory app, with live POS discounts and audit trails.",
       "impact": "Reduced manual reconciliation by 80%.",
-      "tools": [],
+      "tools": ["PHP", "MySQL", "Bootstrap", "JavaScript", "jQuery", "DataTables", "Select2"],
       "image": "/assets/project-screenshots/software-dev/Project Shot - Shurah Web app.png",
       "repositoryUrl": "https://github.com/techienuru/ShurahApp"
     },
@@ -104,7 +151,7 @@
       "title": "Unity Bookstore",
       "type": "Fullstack",
       "summary": "An e-commerce bookstore with payments, secure accounts, search, wishlists, and automated e-book delivery.",
-      "tools": ["Paystack", "JWT"],
+      "tools": ["HTML", "CSS", "Bootstrap", "JavaScript", "PHP", "MySQL", "Paystack", "JWT"],
       "image": "/assets/project-screenshots/software-dev/Project Shot - Unity Bookstore.png",
       "liveUrl": "http://unity-bookstore.infinityfreeapp.com",
       "repositoryUrl": "https://github.com/techienuru/unityBookstore"
@@ -115,7 +162,7 @@
       "type": "Fullstack",
       "summary": "A role-based learning platform for administrators, lecturers, and students.",
       "impact": "Coordinated 15+ workflows and reduced manual course administration by 70%.",
-      "tools": [],
+      "tools": ["HTML", "CSS", "JavaScript", "Bootstrap", "PHP", "MySQL", "jQuery", "Chart.js"],
       "image": "/assets/project-screenshots/software-dev/Project Shot - LMS.png",
       "liveUrl": "http://learningms.infinityfreeapp.com",
       "repositoryUrl": "https://github.com/techienuru/Learning-Management-Systems"

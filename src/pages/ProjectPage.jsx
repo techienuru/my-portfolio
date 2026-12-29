@@ -48,6 +48,17 @@ export default function ProjectPage() {
         <img className="case-image" src={project.image} alt={`${project.title} screenshot`} />
       </section>
 
+      {project.caseStudy && (
+        <section className="case-story" aria-labelledby="case-story-title">
+          <div className="case-section-heading"><p className="eyebrow">Behind the work</p><h2 id="case-story-title">The project story</h2></div>
+          <div className="case-story-grid">
+            <article><h3>The challenge</h3><p>{project.caseStudy.challenge}</p></article>
+            <article><h3>What I built</h3><p>{project.caseStudy.approach}</p></article>
+            <article><h3>The result</h3><p>{project.caseStudy.outcome}</p></article>
+          </div>
+        </section>
+      )}
+
       {demoPreviewUrl && (
         <section className="demo-embed" aria-labelledby="demo-title">
           <div className="case-section-heading"><p className="eyebrow">See it in action</p><h2 id="demo-title">Workflow demo</h2></div>

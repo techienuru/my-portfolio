@@ -32,6 +32,7 @@
 - The repository may still be at the planning stage. Check the current files and package scripts before assuming app structure or run commands.
 - Keep edits focused on the requested phase. Do not add dashboard, authentication, analytics, or backend features unless the plan is updated to include them.
 - Do not put credentials or private keys in tracked files. Do not report a command as successful unless it was actually run and completed.
+- After implementing changes, finish with a concise bullet list of what changed.
 
 ## Commit messages
 
