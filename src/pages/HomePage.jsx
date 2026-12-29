@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
 import InteractiveResume from "../components/InteractiveResume.jsx";
+import ContactSection from "../components/ContactSection.jsx";
 
 const modeCopy = {
   frontend: {
@@ -127,6 +128,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <ContactSection />
     </main>
   );
 }

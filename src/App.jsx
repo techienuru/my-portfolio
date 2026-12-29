@@ -20,7 +20,7 @@ function Layout() {
           <Link to="/#skills">Skills</Link>
           <Link to="/#resume">Resume</Link>
           <Link to="/#projects">Projects</Link>
-          <a href={`mailto:${portfolio.profile.email}`}>Hire me</a>
+          <Link to="/#contact">Contact</Link>
           <div className="mode-control" aria-label="Hire Me mode">
             <button type="button" aria-pressed={mode === "frontend"} onClick={() => setMode("frontend")}>Frontend</button>
             <button type="button" aria-pressed={mode === "automation"} onClick={() => setMode("automation")}>Automation</button>

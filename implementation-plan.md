@@ -57,10 +57,7 @@ Build a responsive public portfolio for Nurudeen Ibrahim Shehu that gives equal 
 2. Add Frontend, Automation, and Fullstack resume filters.
 3. Show the matching experience, projects, skills, and certifications for each filter.
 4. Connect each filter to the correct downloadable CV file.
-5. Build the Live Automation Demo as a safe visual preview.
-6. Show clear preview states: ready, running, and demo complete.
-7. Explain that no email is sent in this version.
-8. Build and test the contact form using the chosen form service.
+5. Build the contact form and connect it to Web3Forms with the access key stored in a local environment file.
 
 **Done when:** The interactive areas are clear, useful, and do not promise a real automation that is not connected yet.
 
