@@ -124,14 +124,41 @@
   "experience": [
     {
       "company": "Dotmac Technology",
-      "role": "Frontend Developer Intern",
+      "role": "System Administrator & Frontend Developer Intern",
       "period": "Mar 2026 – Present",
       "location": "Garki, Abuja",
       "highlights": [
-        "Restructured AI-generated pages, increasing user understanding by 70% and task completion speed by 50%.",
-        "Redesigned customer search, cutting search time by 60%.",
-        "Automated inventory receipt creation, saving 5+ hours monthly and reducing data-entry errors by 90%.",
-        "Built an admin-controlled announcements system, removing 10+ weekly developer requests."
+        "Shipped 126 merged pull requests across two repositories from July to December.",
+        "Built an ERP-to-Subscription check-in endpoint and reminders, raising daily staff check-ins from 40% to 90% across 60+ staff.",
+        "Built an HR provisioning monitor for five account setup stages, cutting setup time from three hours to under one hour across 20+ employees and recovering 10+ failed setups.",
+        "Automated inventory receipts for paid supplier invoices, saving 5+ hours monthly and reducing data-entry errors by 90%.",
+        "Added an inline password-strength checklist, improving password requirement understanding by 90% and reducing authentication errors by 80%.",
+        "Restructured AI-generated pages, improving user understanding by 70%, speeding up key task completion by 50%, and reducing confusion-related support queries by 60%.",
+        "Redesigned customer search with live filtering and URL state, reducing search time by 60%."
+      ]
+    },
+    {
+      "company": "Nigeria Disability Tech Summit",
+      "role": "Volunteer Software Engineer",
+      "period": "Nov 2026 – Dec 2026",
+      "location": "Lagos, Nigeria",
+      "highlights": [
+        "Built the attendee registration API for the summit website.",
+        "Added server-side checks for required fields, contact formats, conditional fields, consent, and allowed values, with field-level error messages.",
+        "Saved valid registrations to the database and wrote unit and API tests for validation, duplicate prevention, authorization, and success and failure responses."
+      ]
+    },
+    {
+      "company": "HNG Tech",
+      "role": "AI Product Engineer Intern",
+      "period": "Oct 2026 – Nov 2026",
+      "location": "Lagos, Nigeria",
+      "highlights": [
+        "Built and shipped three products during a six-week internship: an online shop with web and mobile apps, a todo app, and a browser game.",
+        "Made two fixes to Zedu’s live website and took each through the ticket, issue, pull request, staging, and production process.",
+        "Built a React, Vite, and Tailwind todo app with search, five filters, three sort orders, and overdue tracking, covered by 38 automated tests.",
+        "Built Junction Spirit, a Three.js traffic-control game with emergency vehicle priority, pedestrian crossings, and a leaderboard.",
+        "Built Affordable Gold Enterprise’s online shop with Supabase, Google sign-in, and Paystack checkout, plus a React Native and Expo app with shared cart and order data."
       ]
     }
   ],

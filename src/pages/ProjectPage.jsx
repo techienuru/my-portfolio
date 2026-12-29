@@ -1,6 +1,11 @@
 import { Link, useParams } from "react-router";
 import portfolio from "../data/portfolio.json";
 
+function getDrivePreviewUrl(url) {
+  const fileId = url?.match(/^https?:\/\/drive\.google\.com\/file\/d\/([^/]+)/)?.[1];
+  return fileId ? `https://drive.google.com/file/d/${fileId}/preview` : null;
+}
+
 export default function ProjectPage() {
   const { slug } = useParams();
   const project = portfolio.projects.find((item) => item.slug === slug);
@@ -15,22 +20,50 @@ export default function ProjectPage() {
     );
   }
 
+  const demoPreviewUrl = project.type === "Automation" ? getDrivePreviewUrl(project.demoUrl) : null;
+  const links = [
+    project.liveUrl && { label: "Visit live project", url: project.liveUrl, primary: true },
+    project.demoUrl && { label: demoPreviewUrl ? "Open demo in Drive" : "View demo", url: project.demoUrl, primary: !project.liveUrl },
+    project.repositoryUrl && { label: "View source code", url: project.repositoryUrl },
+    project.documentationUrl && { label: "Read documentation", url: project.documentationUrl },
+  ].filter(Boolean);
+
   return (
     <main className="section-wrap case-study">
-      <Link className="text-link back-link" to="/">← All projects</Link>
-      <p className="eyebrow">{project.type}</p>
-      <h1>{project.title}</h1>
-      <p className="case-summary">{project.summary}</p>
-      {project.impact && <p className="impact-note">{project.impact}</p>}
-      <img className="case-image" src={project.image} alt={`${project.title} project preview`} />
-      <h2>Tools used</h2>
-      <ul className="tool-list">{project.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
-      <div className="project-links">
-        {project.liveUrl && <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">Visit project ↗</a>}
-        {project.demoUrl && <a className="text-link" href={project.demoUrl} target="_blank" rel="noreferrer">View demo ↗</a>}
-        {project.repositoryUrl && <a className="text-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">View source ↗</a>}
-        {project.documentationUrl && <a className="text-link" href={project.documentationUrl} target="_blank" rel="noreferrer">Read documentation ↗</a>}
-      </div>
+      <Link className="case-back text-link" to="/#projects">← Back to projects</Link>
+
+      <header className="case-heading">
+        <p className="eyebrow">{project.type} project</p>
+        <h1>{project.title}</h1>
+        <p className="case-summary">{project.summary}</p>
+        {project.impact && <p className="impact-note"><span>Result</span><strong>{project.impact}</strong></p>}
+        {links.length > 0 && (
+          <div className="case-actions" aria-label="Project links">
+            {links.map((link) => <a className={`button ${link.primary ? "button-primary" : "button-secondary"}`} key={link.label} href={link.url} target="_blank" rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>)}
+          </div>
+        )}
+      </header>
+
+      <section className="case-media" aria-label="Project preview">
+        <img className="case-image" src={project.image} alt={`${project.title} screenshot`} />
+      </section>
+
+      {demoPreviewUrl && (
+        <section className="demo-embed" aria-labelledby="demo-title">
+          <div className="case-section-heading"><p className="eyebrow">See it in action</p><h2 id="demo-title">Workflow demo</h2></div>
+          <div className="demo-frame-wrap">
+            <iframe src={demoPreviewUrl} title={`${project.title} video demo`} loading="lazy" allow="autoplay" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          </div>
+          <p className="demo-fallback">If the preview doesn’t load, <a href={project.demoUrl} target="_blank" rel="noreferrer">open the demo in Google Drive</a>.</p>
+        </section>
+      )}
+
+      {project.tools.length > 0 && (
+        <section className="case-tools" aria-labelledby="tools-title">
+          <div className="case-section-heading"><p className="eyebrow">Built with</p><h2 id="tools-title">Tools used</h2></div>
+          <ul className="tool-list">{project.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+        </section>
+      )}
     </main>
   );
 }
