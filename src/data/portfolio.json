@@ -221,5 +221,25 @@
     { "name": "No-code/Low-code AI Automation Bootcamp", "issuer": "Loubby AI", "date": "Oct 2025" },
     { "name": "3MTT Programme Certificate", "issuer": "Federal Ministry of Communication, Innovation and Digital Economy", "date": "Dec 2025" },
     { "name": "Digital For All Challenge 2.0", "issuer": "Tech4Dev", "date": "Aug 2025" }
-  ]
+  ],
+  "resumeProfiles": {
+    "Frontend": {
+      "experience": ["Dotmac Technology", "HNG Tech"],
+      "projects": ["ai-quiz-app", "shurah-discounts", "cinetechnuru", "projecthub"],
+      "skills": ["React", "JavaScript", "Tailwind CSS", "Bootstrap", "HTML", "CSS", "Shadcn", "Responsive design", "Git", "REST APIs"],
+      "certifications": ["8-month Full Stack Web Development Training", "3MTT Programme Certificate", "Digital For All Challenge 2.0"]
+    },
+    "Automation": {
+      "experience": ["Dotmac Technology"],
+      "projects": ["customer-issue-tracker", "social-media-monitoring", "employee-pto-management", "crypto-price-monitoring"],
+      "skills": ["Make", "n8n", "Zapier", "Airtable", "Vapi", "AI integrations", "REST APIs"],
+      "certifications": ["No-code/Low-code AI Automation Bootcamp"]
+    },
+    "Fullstack": {
+      "experience": ["Dotmac Technology", "Nigeria Disability Tech Summit", "HNG Tech"],
+      "projects": ["projecthub", "cinetechnuru", "unity-bookstore", "learning-management-system"],
+      "skills": ["React", "JavaScript", "Tailwind CSS", "Bootstrap", "HTML", "CSS", "Node.js", "PHP", "Express.js", "MySQL", "MongoDB", "PostgreSQL", "REST APIs", "JWT", "Git", "Responsive design", "OOP"],
+      "certifications": ["8-month Full Stack Web Development Training", "3MTT Programme Certificate", "Digital For All Challenge 2.0"]
+    }
+  }
 }

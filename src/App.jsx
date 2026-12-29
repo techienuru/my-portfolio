@@ -18,6 +18,7 @@ function Layout() {
           <Link to="/#about">About</Link>
           <Link to="/#experience">Experience</Link>
           <Link to="/#skills">Skills</Link>
+          <Link to="/#resume">Resume</Link>
           <Link to="/#projects">Projects</Link>
           <a href={`mailto:${portfolio.profile.email}`}>Hire me</a>
           <div className="mode-control" aria-label="Hire Me mode">

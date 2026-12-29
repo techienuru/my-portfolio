@@ -4,7 +4,7 @@
 ---
 
 ## Overview
-A highly differentiated personal portfolio website built with React, Tailwind CSS, and Shadcn/UI. Unlike typical developer portfolios that are static brochures, this is a **living, interactive product** — with a cinematic scroll storytelling experience, role-based content switching, a live automation demo, an AI-assisted interactive resume, project case study pages, and a private dashboard for full content management. Data is stored in a local JSON file with Firebase used immediately for analytics, and full Firebase Firestore migration planned post-v1.
+A highly differentiated personal portfolio website built with React, Tailwind CSS, and Shadcn/UI. Unlike typical developer portfolios that are static brochures, this is a **living, interactive product** — with a cinematic scroll storytelling experience, role-based content switching, a live automation demo, an interactive resume, project case study pages, and a private dashboard for full content management. Data is stored in a local JSON file with Firebase used immediately for analytics, and full Firebase Firestore migration planned post-v1.
 
 ---
 

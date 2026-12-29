@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
+import InteractiveResume from "../components/InteractiveResume.jsx";
 
 const modeCopy = {
   frontend: {
@@ -100,6 +101,8 @@ export default function HomePage() {
         </div>
         <div className="certifications"><h3>Certifications</h3><ul>{certifications.map((cert) => <li key={cert.name}><strong>{cert.name}</strong><span>{cert.issuer} · {cert.date}</span></li>)}</ul></div>
       </section>
+
+      <InteractiveResume />
 
       <section className="section-wrap content-section project-preview" id="projects">
         <div className="section-heading"><p className="eyebrow">Proof of work</p><h2>Projects built to be useful</h2><p className="section-intro">Browse all work or narrow the list by project type.</p></div>
