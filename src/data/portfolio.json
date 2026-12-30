@@ -176,7 +176,7 @@
       "location": "Garki, Abuja",
       "highlights": [
         "Shipped 126 merged pull requests across two repositories from July to December.",
-        "Built an ERP-to-Subscription check-in endpoint and reminders, raising daily staff check-ins from 40% to 90% across 60+ staff.",
+        "Built an ERP-to-Subscription check-in endpoint and reminders, raising daily staff check-ins from 40% to 95% across 60+ staff.",
         "Built an HR provisioning monitor for five account setup stages, cutting setup time from three hours to under one hour across 20+ employees and recovering 10+ failed setups.",
         "Automated inventory receipts for paid supplier invoices, saving 5+ hours monthly and reducing data-entry errors by 90%.",
         "Added an inline password-strength checklist, improving password requirement understanding by 90% and reducing authentication errors by 80%.",
