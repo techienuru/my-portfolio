@@ -33,7 +33,7 @@ export default function HomePage() {
   const visibleProjects = projectFilter === "All" ? projects : projects.filter((project) => project.type === projectFilter);
 
   return (
-    <main>
+    <main className="landing-page">
       <section className="hero section-wrap" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">{copy.tagline} · Abuja, Nigeria</p>

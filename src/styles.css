@@ -236,3 +236,30 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
 @media (max-width: 520px) {
   .form-notification { right: 1rem; bottom: 1rem; }
 }
+
+.landing-page > section {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-block: clamp(3rem, 8vh, 6rem);
+}
+
+.landing-page > .hero {
+  min-height: calc(100svh - 76px);
+  padding-block: clamp(3rem, 7vh, 5rem);
+}
+
+.landing-page > section:not(.hero) {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .landing-page > section {
+    padding-block: clamp(3rem, 9vh, 4.5rem);
+  }
+
+  .landing-page > .hero {
+    min-height: calc(100svh - 66px);
+    padding-block: clamp(2.5rem, 7vh, 4rem);
+  }
+}
