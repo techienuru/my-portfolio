@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from "react-router";
 import { Moon, Sun } from "lucide-react";
 import { useMode, useTheme } from "./components/ThemeProvider.jsx";
+import { trackEvent } from "./lib/analytics.js";
 import portfolio from "./data/portfolio.json";
 import HomePage from "./pages/HomePage.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
@@ -9,6 +10,10 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 function Layout() {
   const { theme, setTheme } = useTheme();
   const { mode, setMode } = useMode();
+  function selectMode(nextMode) {
+    if (nextMode !== mode) void trackEvent("hire_mode_select", { mode: nextMode });
+    setMode(nextMode);
+  }
 
   return (
     <div className="site-shell">
@@ -22,8 +27,8 @@ function Layout() {
           <Link to="/#projects">Projects</Link>
           <Link to="/#contact">Contact</Link>
           <div className="mode-control" aria-label="Hire Me mode">
-            <button type="button" aria-pressed={mode === "frontend"} onClick={() => setMode("frontend")}>Frontend</button>
-            <button type="button" aria-pressed={mode === "automation"} onClick={() => setMode("automation")}>Automation</button>
+            <button type="button" aria-pressed={mode === "frontend"} onClick={() => selectMode("frontend")}>Frontend</button>
+            <button type="button" aria-pressed={mode === "automation"} onClick={() => selectMode("automation")}>Automation</button>
           </div>
           <button
             className="theme-toggle"
@@ -42,7 +47,7 @@ function Layout() {
       </Routes>
       <footer className="site-footer">
         <p>© {new Date().getFullYear()} {portfolio.profile.name}</p>
-        <div className="footer-socials">{portfolio.profile.socialLinks.map((social) => <a key={social.label} href={social.url} target="_blank" rel="noreferrer">{social.label}</a>)}</div>
+        <div className="footer-socials">{portfolio.profile.socialLinks.map((social) => <a key={social.label} href={social.url} target="_blank" rel="noreferrer" onClick={() => void trackEvent("social_link_click", { social_platform: social.label })}>{social.label}</a>)}</div>
         <a href={`mailto:${portfolio.profile.email}`}>{portfolio.profile.email}</a>
       </footer>
     </div>

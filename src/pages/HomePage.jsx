@@ -5,6 +5,7 @@ import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
 import InteractiveResume from "../components/InteractiveResume.jsx";
 import ContactSection from "../components/ContactSection.jsx";
+import { trackEvent } from "../lib/analytics.js";
 
 const modeCopy = {
   frontend: {
@@ -117,12 +118,12 @@ export default function HomePage() {
               <div className="project-card-copy"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.summary}</p>
                 {project.tools.length > 0 && <ul className="project-tool-list" aria-label="Tools used">{project.tools.slice(0, 4).map((tool) => <li key={tool}>{tool}</li>)}{project.tools.length > 4 && <li>+{project.tools.length - 4}</li>}</ul>}
                 <div className="project-card-links">
-                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live project ↗</a>}
-                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">Demo ↗</a>}
-                  {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noreferrer">Source ↗</a>}
-                  {project.documentationUrl && <a href={project.documentationUrl} target="_blank" rel="noreferrer">Docs ↗</a>}
+                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" onClick={() => void trackEvent("project_link_click", { project_slug: project.slug, link_type: "live" })}>Live project ↗</a>}
+                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer" onClick={() => void trackEvent("project_link_click", { project_slug: project.slug, link_type: "demo" })}>Demo ↗</a>}
+                  {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noreferrer" onClick={() => void trackEvent("project_link_click", { project_slug: project.slug, link_type: "source" })}>Source ↗</a>}
+                  {project.documentationUrl && <a href={project.documentationUrl} target="_blank" rel="noreferrer" onClick={() => void trackEvent("project_link_click", { project_slug: project.slug, link_type: "documentation" })}>Docs ↗</a>}
                 </div>
-                <Link className="text-link" to={`/projects/${project.slug}`}>View case study <span aria-hidden="true">→</span></Link>
+                <Link className="text-link" to={`/projects/${project.slug}`} onClick={() => void trackEvent("project_click", { project_slug: project.slug, destination: "case_study" })}>View case study <span aria-hidden="true">→</span></Link>
               </div>
             </article>
           ))}

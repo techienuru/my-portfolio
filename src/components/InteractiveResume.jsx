@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import portfolio from "../data/portfolio.json";
+import { trackEvent } from "../lib/analytics.js";
 
 const cvFiles = {
   Frontend: "/cv/resume-frontend.pdf",
@@ -50,7 +51,7 @@ export default function InteractiveResume() {
           <ul className="resume-certifications">{certifications.map((item) => <li key={item.name}><strong>{item.name}</strong><span>{item.issuer} · {item.date}</span></li>)}</ul>
         </div>
       </div>
-      <a className="button button-primary resume-download" href={cvFiles[role]} download>
+      <a className="button button-primary resume-download" href={cvFiles[role]} download onClick={() => void trackEvent("cv_download", { cv_type: role.toLowerCase() })}>
         Download {role} CV
       </a>
     </section>
