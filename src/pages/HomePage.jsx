@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import portfolio from "../data/portfolio.json";
@@ -43,42 +43,10 @@ export default function HomePage() {
   const orderedCertifications = [...certifications].sort((a, b) => getCertificateDateValue(b.date) - getCertificateDateValue(a.date));
   const copy = modeCopy[mode];
   const [projectFilter, setProjectFilter] = useState(mode === "automation" ? "Automation" : "Frontend");
-  const certificationTrack = useRef(null);
-  const [certificationScroll, setCertificationScroll] = useState({ previous: false, next: true });
+  const [selectedCertificationName, setSelectedCertificationName] = useState(orderedCertifications[0]?.name);
+  const featuredCertification = orderedCertifications.find((cert) => cert.name === selectedCertificationName) ?? orderedCertifications[0];
   const shouldReduceMotion = useReducedMotion();
   useEffect(() => setProjectFilter(mode === "automation" ? "Automation" : "Frontend"), [mode]);
-  useEffect(() => {
-    const track = certificationTrack.current;
-    if (!track) return undefined;
-
-    const updateScrollButtons = () => {
-      setCertificationScroll({
-        previous: track.scrollLeft > 1,
-        next: track.scrollLeft + track.clientWidth < track.scrollWidth - 1,
-      });
-    };
-
-    updateScrollButtons();
-    track.addEventListener("scroll", updateScrollButtons, { passive: true });
-    window.addEventListener("resize", updateScrollButtons);
-    return () => {
-      track.removeEventListener("scroll", updateScrollButtons);
-      window.removeEventListener("resize", updateScrollButtons);
-    };
-  }, [certifications.length]);
-
-  function scrollCertifications(direction) {
-    const track = certificationTrack.current;
-    const firstCard = track?.querySelector("li");
-    if (!track || !firstCard) return;
-
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    track.scrollBy({
-      left: direction * (firstCard.getBoundingClientRect().width + gap),
-      behavior: shouldReduceMotion ? "auto" : "smooth",
-    });
-  }
-
   const visibleProjects = projectFilter === "All" ? projects : projects.filter((project) => project.type === projectFilter);
 
   return (
@@ -151,28 +119,57 @@ export default function HomePage() {
         </div>
         <div className="certifications">
           <div className="certifications-heading">
-            <h3>Certifications</h3>
-            <div className="certification-controls" role="group" aria-label="Browse certifications">
-              <button type="button" aria-label="Previous certificates" onClick={() => scrollCertifications(-1)} disabled={!certificationScroll.previous}>← Previous</button>
-              <button type="button" aria-label="Next certificates" onClick={() => scrollCertifications(1)} disabled={!certificationScroll.next}>Next →</button>
-            </div>
+            <p className="eyebrow">Learning & credentials</p>
+            <h3>Training that supports my work</h3>
           </div>
-          <ul ref={certificationTrack} id="certifications-list" tabIndex="0" aria-label="Certifications. Scroll horizontally to view each certificate.">{orderedCertifications.map((cert) => (
-            <li key={cert.name}>
-              {getCertificatePreviewUrl(cert.url) && (
-                <iframe
-                  className="certificate-preview"
-                  src={getCertificatePreviewUrl(cert.url)}
-                  title={`Preview of ${cert.name}`}
-                  loading="lazy"
-                  allowFullScreen
-                />
-              )}
-              <strong>{cert.name}</strong>
-              <span>{cert.issuer} · {cert.date}</span>
-              {cert.url && <a className="certificate-link" href={cert.url} target="_blank" rel="noreferrer">Open certificate ↗</a>}
-            </li>
-          ))}</ul>
+          {featuredCertification && (
+            <>
+              <div className="certificate-featured">
+                {getCertificatePreviewUrl(featuredCertification.url) && (
+                  <iframe
+                    className="certificate-preview"
+                    src={getCertificatePreviewUrl(featuredCertification.url)}
+                    title={`Preview of ${featuredCertification.name}`}
+                    allowFullScreen
+                  />
+                )}
+                <div className="certificate-featured-info">
+                  <p className="eyebrow">Selected certificate</p>
+                  <h4>{featuredCertification.name}</h4>
+                  <p>{featuredCertification.issuer}</p>
+                  <p>{featuredCertification.date}</p>
+                  {featuredCertification.url && <a className="certificate-link" href={featuredCertification.url} target="_blank" rel="noreferrer">Open certificate ↗</a>}
+                </div>
+              </div>
+              <div className="certificate-choices" role="group" aria-label="Choose a certificate">
+                {orderedCertifications.map((cert) => (
+                  <div
+                    className={`certificate-choice${cert.name === featuredCertification.name ? " is-selected" : ""}`}
+                    key={cert.name}
+                  >
+                    {getCertificatePreviewUrl(cert.url) && (
+                      <iframe
+                        className="certificate-choice-preview"
+                        src={getCertificatePreviewUrl(cert.url)}
+                        title={`Thumbnail preview of ${cert.name}`}
+                        loading="lazy"
+                        tabIndex="-1"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <button
+                      type="button"
+                      aria-label={`${cert.name}, ${cert.date}`}
+                      aria-pressed={cert.name === featuredCertification.name}
+                      onClick={() => setSelectedCertificationName(cert.name)}
+                    >
+                      <span>{cert.name}</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
 
