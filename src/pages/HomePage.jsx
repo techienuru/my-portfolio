@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { Braces, Code2, Database, GitBranch, KeyRound, Layers, Server, Smartphone, Sparkles, Workflow } from "lucide-react";
+import { Braces, Code2, Database, GitBranch, KeyRound, Layers, Pause, Play, Server, Smartphone, Sparkles, Workflow } from "lucide-react";
 import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
 import ContactSection from "../components/ContactSection.jsx";
@@ -34,6 +34,13 @@ const skillIcons = {
   "Responsive design": Smartphone,
   OOP: Braces,
 };
+
+const cvOptions = [
+  { label: "Frontend", href: "/cv/resume-frontend.pdf" },
+  { label: "Backend", href: "/cv/resume-backend.pdf" },
+  { label: "Full Stack", href: "/cv/resume-fullstack-developer.pdf" },
+  { label: "AI Automation", href: "/cv/resume-ai-workflow-automation.pdf" },
+];
 
 function getCertificatePreviewUrl(url) {
   const fileId = url?.match(/\/file\/d\/([^/]+)/)?.[1];
@@ -88,22 +95,48 @@ export default function HomePage() {
           </motion.div>
           <div className="hero-actions">
             <a className="button button-primary" href="#contact">Let’s work together</a>
-            <a className="button button-secondary" href="#projects">See selected work</a>
-          </div>
-          <div className="hero-spotlight" role="group" aria-label="Automatic role spotlight">
-            <div className="hero-spotlight-heading">
-              <span>Now highlighting {copy.tagline}</span>
-              <button type="button" aria-label={`${spotlightPaused ? "Resume" : "Pause"} automatic role spotlight`} onClick={() => setSpotlightPaused((paused) => !paused)}>
-                {spotlightPaused ? "Resume" : "Pause"}
-              </button>
-            </div>
-            <div className="hero-spotlight-progress" aria-hidden="true">
-              <span key={`${mode}-${spotlightPaused}`} className={spotlightPaused ? "is-paused" : ""} />
-            </div>
+            <details className="cv-download-picker">
+              <summary className="button button-secondary">Grab my CV</summary>
+              <div className="cv-download-options" role="group" aria-label="Choose a CV to download">
+                {cvOptions.map((option) => (
+                  <a key={option.label} href={option.href} download>{option.label}</a>
+                ))}
+              </div>
+            </details>
           </div>
         </div>
         <div className="hero-visual">
           <img className="hero-portrait" src={profile.photo} alt={`${profile.name}, also known as ${profile.handle}`} />
+          <motion.div
+            className="hero-spotlight"
+            role="group"
+            aria-label="Automatic role spotlight"
+            initial={false}
+            animate={{ y: mode === "frontend" ? [8, 0] : [-8, 0], opacity: [0.75, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
+          >
+            <button
+              className="hero-spotlight-toggle"
+              type="button"
+              aria-label={`${spotlightPaused ? "Resume" : "Pause"} automatic role spotlight`}
+              aria-pressed={spotlightPaused}
+              onClick={() => setSpotlightPaused((paused) => !paused)}
+            >
+              <svg className="hero-spotlight-ring" viewBox="0 0 48 48" aria-hidden="true">
+                <circle className="hero-spotlight-ring-track" cx="24" cy="24" r="21" />
+                <circle
+                  key={`${mode}-${spotlightPaused}`}
+                  className={`hero-spotlight-ring-progress${spotlightPaused ? " is-paused" : ""}`}
+                  cx="24"
+                  cy="24"
+                  r="21"
+                />
+              </svg>
+              <span className="hero-spotlight-icon">
+                {spotlightPaused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+              </span>
+            </button>
+          </motion.div>
         </div>
       </section>
 
