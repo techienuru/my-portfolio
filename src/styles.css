@@ -70,10 +70,9 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
 .mode-control button[aria-pressed="true"] { background: var(--teal); color: white; }
 .footer-socials { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
 .footer-socials a { color: var(--muted); font-size: .9rem; text-underline-offset: 3px; }
-.hero-note { align-self: end; justify-self: end; width: min(100%, 290px); padding: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
-.hero-note span, .hero-note strong { display: block; }
-.hero-note span { margin-bottom: .45rem; color: var(--muted); font-size: .8rem; }
-.hero-note strong { line-height: 1.45; }
+.hero-visual { position: relative; isolation: isolate; width: min(100%, 350px); justify-self: end; }
+.hero-visual::before { position: absolute; z-index: -1; inset: 1rem -1rem -1rem 1rem; border-radius: 48% 48% 1.5rem 1.5rem; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); content: ""; }
+.hero-portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 48% 48% 1.5rem 1.5rem; background: var(--line); }
 .about-section { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: 3rem 6rem; }
 .about-section .profile-photo { width: 100%; max-width: 340px; justify-self: center; }
 .about-copy h2 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.08; }
@@ -165,7 +164,7 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
   .site-header { min-height: 66px; height: auto; padding-block: .65rem; gap: .5rem; }
   .site-header nav { gap: .55rem; flex-wrap: wrap; justify-content: flex-end; }
   .hero { min-height: auto; padding-block: 3.5rem; grid-template-columns: 1fr; gap: 2rem; }
-  .hero-note { justify-self: start; }
+  .hero-visual { justify-self: center; width: min(82%, 320px); }
   .about-section { grid-template-columns: 1fr; gap: 2rem; }
   .about-section .profile-photo { width: min(68%, 300px); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

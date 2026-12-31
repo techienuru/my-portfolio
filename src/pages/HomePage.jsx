@@ -85,11 +85,13 @@ export default function HomePage() {
           <h1 id="hero-title">{copy.title}</h1>
           <p className="hero-summary">{copy.summary}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href={`mailto:${profile.email}`}>Let’s work together</a>
+            <a className="button button-primary" href="#contact">Let’s work together</a>
             <a className="button button-secondary" href="#projects">See selected work</a>
           </div>
         </div>
-        <div className="hero-note"><span>Currently</span><strong>Building thoughtful digital products and workflows.</strong></div>
+        <div className="hero-visual">
+          <img className="hero-portrait" src={profile.photo} alt={`${profile.name}, also known as ${profile.handle}`} />
+        </div>
       </section>
 
       <section className="about-section section-wrap" id="about">
