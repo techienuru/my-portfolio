@@ -44,6 +44,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #4c8a73; outline-offs
 .site-header nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--line) 50%, transparent); }
 .site-header nav a[aria-current="page"], .site-header nav a[aria-current="location"] { color: #173b2a; background: var(--accent); font-weight: 700; }
 .theme-toggle { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+.back-to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 19; display: inline-flex; min-height: 46px; align-items: center; gap: .5rem; padding: .7rem 1rem; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius: 999px; background: var(--teal); color: #fff; box-shadow: 0 10px 28px rgb(12 40 36 / 22%); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.back-to-top:hover { background: #155252; }
 .section-wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
 .hero { min-height: 520px; padding-block: 5rem; display: grid; grid-template-columns: 1.4fr .8fr; gap: 4rem; align-items: center; }
 .hero-copy { max-width: 680px; }
@@ -182,6 +184,7 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
   .site-header { align-items: center; }
   .site-header nav { max-width: 78%; gap: 0; }
   .site-header nav > a { padding: .55rem .45rem; font-size: .72rem; }
+  .back-to-top { right: 1rem; bottom: 1rem; }
   .section-wrap { width: min(100% - 2rem, 1120px); }
   .project-grid { grid-template-columns: 1fr; }
   .project-card-copy > p:not(.eyebrow) { min-height: auto; }

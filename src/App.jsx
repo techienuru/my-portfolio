@@ -1,6 +1,6 @@
 import { Link, Route, Routes, useLocation } from "react-router";
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { ArrowUp, Moon, Sun } from "lucide-react";
 import { useTheme } from "./components/ThemeProvider.jsx";
 import { trackEvent } from "./lib/analytics.js";
 import portfolio from "./data/portfolio.json";
@@ -13,6 +13,14 @@ function Layout() {
   const { theme, setTheme } = useTheme();
   const location = useLocation();
   const [activeSection, setActiveSection] = useState("");
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => setShowBackToTop(window.scrollY > 480);
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
 
   useEffect(() => {
     if (location.pathname !== "/") {
@@ -60,6 +68,20 @@ function Layout() {
         <Route path="/projects/:slug" element={<ProjectPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      {showBackToTop && (
+        <button
+          className="back-to-top"
+          type="button"
+          aria-label="Back to top"
+          onClick={() => {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          }}
+        >
+          <ArrowUp size={18} aria-hidden="true" />
+          <span>Back to top</span>
+        </button>
+      )}
       <footer className="site-footer">
         <p>© {new Date().getFullYear()} {portfolio.profile.name}</p>
         <div className="footer-socials">{portfolio.profile.socialLinks.map((social) => <a key={social.label} href={social.url} target="_blank" rel="noreferrer" onClick={() => void trackEvent("social_link_click", { social_platform: social.label })}>{social.label}</a>)}</div>
