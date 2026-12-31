@@ -50,27 +50,56 @@ function getCertificateDateValue(date) {
 }
 
 export default function HomePage() {
-  const { mode } = useMode();
+  const { mode, setMode } = useMode();
   const { profile, projects, experience, skills, certifications } = portfolio;
   const orderedCertifications = [...certifications].sort((a, b) => getCertificateDateValue(b.date) - getCertificateDateValue(a.date));
   const copy = modeCopy[mode];
   const [projectFilter, setProjectFilter] = useState(mode === "automation" ? "Automation" : "Frontend");
   const [selectedCertificationName, setSelectedCertificationName] = useState(orderedCertifications[0]?.name);
+  const [spotlightPaused, setSpotlightPaused] = useState(false);
   const featuredCertification = orderedCertifications.find((cert) => cert.name === selectedCertificationName) ?? orderedCertifications[0];
   const shouldReduceMotion = useReducedMotion();
   useEffect(() => setProjectFilter(mode === "automation" ? "Automation" : "Frontend"), [mode]);
+  useEffect(() => {
+    if (spotlightPaused) return undefined;
+    const nextMode = mode === "frontend" ? "automation" : "frontend";
+    const timeout = window.setTimeout(() => {
+      void trackEvent("hire_mode_auto_switch", { mode: nextMode });
+      setMode(nextMode);
+    }, 7000);
+    return () => window.clearTimeout(timeout);
+  }, [mode, setMode, spotlightPaused]);
   const visibleProjects = projectFilter === "All" ? projects : projects.filter((project) => project.type === projectFilter);
 
   return (
     <main className="landing-page">
       <section className="hero section-wrap" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">{copy.tagline} · Abuja, Nigeria</p>
-          <h1 id="hero-title">{copy.title}</h1>
-          <p className="hero-summary">{copy.summary}</p>
+          <motion.div
+            className="hero-copy-rotation"
+            key={mode}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
+          >
+            <p className="eyebrow">{copy.tagline} · Abuja, Nigeria</p>
+            <h1 id="hero-title">{copy.title}</h1>
+            <p className="hero-summary">{copy.summary}</p>
+          </motion.div>
           <div className="hero-actions">
             <a className="button button-primary" href="#contact">Let’s work together</a>
             <a className="button button-secondary" href="#projects">See selected work</a>
+          </div>
+          <div className="hero-spotlight" role="group" aria-label="Automatic role spotlight">
+            <div className="hero-spotlight-heading">
+              <span>Now highlighting {copy.tagline}</span>
+              <button type="button" aria-label={`${spotlightPaused ? "Resume" : "Pause"} automatic role spotlight`} onClick={() => setSpotlightPaused((paused) => !paused)}>
+                {spotlightPaused ? "Resume" : "Pause"}
+              </button>
+            </div>
+            <div className="hero-spotlight-progress" aria-hidden="true">
+              <span key={`${mode}-${spotlightPaused}`} className={spotlightPaused ? "is-paused" : ""} />
+            </div>
           </div>
         </div>
         <div className="hero-visual">

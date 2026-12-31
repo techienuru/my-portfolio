@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from "react-router";
 import { Moon, Sun } from "lucide-react";
-import { useMode, useTheme } from "./components/ThemeProvider.jsx";
+import { useTheme } from "./components/ThemeProvider.jsx";
 import { trackEvent } from "./lib/analytics.js";
 import portfolio from "./data/portfolio.json";
 import HomePage from "./pages/HomePage.jsx";
@@ -10,12 +10,6 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 function Layout() {
   const { theme, setTheme } = useTheme();
-  const { mode, setMode } = useMode();
-  function selectMode(nextMode) {
-    if (nextMode !== mode) void trackEvent("hire_mode_select", { mode: nextMode });
-    setMode(nextMode);
-  }
-
   return (
     <div className="site-shell">
       <header className="site-header">
@@ -26,10 +20,6 @@ function Layout() {
           <a href="/#skills">Skills</a>
           <a href="/#projects">Projects</a>
           <a href="/#contact">Contact</a>
-          <div className="mode-control" aria-label="Hire Me mode">
-            <button type="button" aria-pressed={mode === "frontend"} onClick={() => selectMode("frontend")}>Frontend</button>
-            <button type="button" aria-pressed={mode === "automation"} onClick={() => selectMode("automation")}>Automation</button>
-          </div>
           <button
             className="theme-toggle"
             type="button"
