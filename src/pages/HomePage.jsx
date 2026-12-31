@@ -35,6 +35,24 @@ const skillIcons = {
   OOP: Braces,
 };
 
+const experienceSpotlights = {
+  "Dotmac Technology": {
+    value: "40% → 95%",
+    label: "daily staff check-ins",
+    detail: "Raised check-ins across more than 60 staff with an ERP-to-Subscription endpoint and reminders.",
+  },
+  "Nigeria Disability Tech Summit": {
+    value: "Registration API",
+    label: "built for the summit website",
+    detail: "Added server-side validation, field-level errors, duplicate prevention, and authorization checks.",
+  },
+  "HNG Tech": {
+    value: "3 products",
+    label: "built and shipped in six weeks",
+    detail: "Worked across an online shop, a todo app, and a browser game during the internship.",
+  },
+};
+
 const cvOptions = [
   { label: "Frontend", href: "/cv/resume-frontend.pdf" },
   { label: "Backend", href: "/cv/resume-backend.pdf" },
@@ -60,13 +78,17 @@ export default function HomePage() {
   const { mode, setMode } = useMode();
   const { profile, projects, experience, skills, certifications } = portfolio;
   const orderedCertifications = [...certifications].sort((a, b) => getCertificateDateValue(b.date) - getCertificateDateValue(a.date));
-  const copy = modeCopy[mode];
-  const [projectFilter, setProjectFilter] = useState(mode === "automation" ? "Automation" : "Frontend");
+  const heroCopy = modeCopy[mode];
+  const [projectFilter, setProjectFilter] = useState("All");
+  const [techFilters, setTechFilters] = useState([]);
+  const [selectedExperienceIndex, setSelectedExperienceIndex] = useState(0);
   const [selectedCertificationName, setSelectedCertificationName] = useState(orderedCertifications[0]?.name);
   const [spotlightPaused, setSpotlightPaused] = useState(false);
   const featuredCertification = orderedCertifications.find((cert) => cert.name === selectedCertificationName) ?? orderedCertifications[0];
+  const selectedExperience = experience[selectedExperienceIndex];
+  const selectedExperienceSpotlight = experienceSpotlights[selectedExperience.company];
   const shouldReduceMotion = useReducedMotion();
-  useEffect(() => setProjectFilter(mode === "automation" ? "Automation" : "Frontend"), [mode]);
+  const techStacks = [...new Set(projects.flatMap((project) => project.tools))].sort((a, b) => a.localeCompare(b));
   useEffect(() => {
     if (spotlightPaused) return undefined;
     const nextMode = mode === "frontend" ? "automation" : "frontend";
@@ -76,7 +98,8 @@ export default function HomePage() {
     }, 7000);
     return () => window.clearTimeout(timeout);
   }, [mode, setMode, spotlightPaused]);
-  const visibleProjects = projectFilter === "All" ? projects : projects.filter((project) => project.type === projectFilter);
+  const projectsForTech = techFilters.length === 0 ? projects : projects.filter((project) => project.tools.some((tool) => techFilters.includes(tool)));
+  const visibleProjects = projectFilter === "All" ? projectsForTech : projectsForTech.filter((project) => project.type === projectFilter);
 
   return (
     <main className="landing-page">
@@ -91,9 +114,9 @@ export default function HomePage() {
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.38, ease: "easeOut" }}
             >
-              <p className="eyebrow">{copy.tagline} · Abuja, Nigeria</p>
-              <h1 id="hero-title">{copy.title}</h1>
-              <p className="hero-summary">{copy.summary}</p>
+              <p className="eyebrow">{heroCopy.tagline} · Abuja, Nigeria</p>
+              <h1 id="hero-title">{heroCopy.title}</h1>
+              <p className="hero-summary">{heroCopy.summary}</p>
             </motion.div>
           </AnimatePresence>
           <div className="hero-actions">
@@ -145,20 +168,56 @@ export default function HomePage() {
 
       <section className="section-wrap content-section" id="experience">
         <div className="section-heading"><p className="eyebrow">Experience</p><h2>Where I’ve made a difference</h2></div>
-        <div className="experience-list">
-          {experience.map((job) => (
-            <article className="experience-card" key={`${job.company}-${job.role}`}>
-              <div className="experience-top"><div><h3>{job.role}</h3><p>{job.company} · {job.location}</p></div><span>{job.period}</span></div>
-              <details><summary>View achievements</summary><ul>{job.highlights.map((item) => <li key={item}>{item}</li>)}</ul></details>
-            </article>
-          ))}
+        <div className="experience-showcase">
+          <div className="experience-selectors" role="group" aria-label="Choose a role to view its impact">
+            {experience.map((job, index) => (
+              <button
+                className="experience-selector"
+                type="button"
+                key={`${job.company}-${job.role}`}
+                aria-pressed={selectedExperienceIndex === index}
+                onClick={() => setSelectedExperienceIndex(index)}
+              >
+                <strong>{job.company}</strong>
+                <span>{job.period}</span>
+              </button>
+            ))}
+          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.article
+              className="experience-spotlight"
+              key={`${selectedExperience.company}-${selectedExperience.role}`}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: "easeOut" }}
+              aria-live="polite"
+            >
+              <div className="experience-spotlight-heading">
+                <div>
+                  <p className="eyebrow">{selectedExperience.company} · {selectedExperience.location}</p>
+                  <h3>{selectedExperience.role}</h3>
+                </div>
+                <span>{selectedExperience.period}</span>
+              </div>
+              <div className="experience-impact">
+                <strong>{selectedExperienceSpotlight.value}</strong>
+                <span>{selectedExperienceSpotlight.label}</span>
+              </div>
+              <p className="experience-impact-detail">{selectedExperienceSpotlight.detail}</p>
+              <details className="experience-details">
+                <summary>See all achievements</summary>
+                <ul>{selectedExperience.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+              </details>
+            </motion.article>
+          </AnimatePresence>
         </div>
       </section>
 
       <section className="section-wrap content-section" id="skills">
         <div className="section-heading"><p className="eyebrow">Skills & learning</p><h2>Tools I work with</h2></div>
         <div className="skills-grid">
-          {copy.skillGroups.map((group) => (
+          {Object.keys(skills).map((group) => (
             <article className="skill-card" key={group}>
               <h3>{group}</h3>
               <ul className="skill-tiles">
@@ -227,9 +286,30 @@ export default function HomePage() {
       </section>
 
       <section className="section-wrap content-section project-preview" id="projects">
-        <div className="section-heading"><p className="eyebrow">Proof of work</p><h2>Projects built to be useful</h2><p className="section-intro">Browse all work or narrow the list by project type.</p></div>
-        <div className="project-filters" role="group" aria-label="Filter projects by type">
-          {["All", "Frontend", "Automation", "Fullstack"].map((filter) => <button type="button" key={filter} aria-pressed={projectFilter === filter} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === "All" ? projects.length : projects.filter((project) => project.type === filter).length}</span></button>)}
+        <div className="section-heading"><p className="eyebrow">Proof of work</p><h2>Projects built to be useful</h2></div>
+        <div className="project-filter-toolbar">
+          <div className="project-filters" role="group" aria-label="Filter projects by type">
+            {["All", "Frontend", "Automation", "Fullstack"].map((filter) => <button type="button" key={filter} aria-pressed={projectFilter === filter} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === "All" ? projectsForTech.length : projectsForTech.filter((project) => project.type === filter).length}</span></button>)}
+          </div>
+          <details className="project-stack-picker">
+            <summary>
+              <span>Tech stack</span>
+              <strong>{techFilters.length ? `${techFilters.length} selected` : "All technologies"}</strong>
+            </summary>
+            <div className="project-stack-options" role="group" aria-label="Choose one or more tech stacks">
+              <button className="project-stack-clear" type="button" onClick={() => setTechFilters([])} disabled={techFilters.length === 0}>Clear selection</button>
+              {techStacks.map((tech) => (
+                <label key={tech}>
+                  <input
+                    type="checkbox"
+                    checked={techFilters.includes(tech)}
+                    onChange={() => setTechFilters((selected) => selected.includes(tech) ? selected.filter((item) => item !== tech) : [...selected, tech])}
+                  />
+                  <span>{tech}</span>
+                </label>
+              ))}
+            </div>
+          </details>
         </div>
         <div className="project-grid">
           {visibleProjects.map((project) => (
@@ -248,6 +328,7 @@ export default function HomePage() {
             </article>
           ))}
         </div>
+        {visibleProjects.length === 0 && <p className="project-empty-state">No projects match these filters.</p>}
       </section>
 
       <ContactSection />

@@ -1,13 +1,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import portfolio from "../data/portfolio.json";
-import modeCopy from "../data/modeCopy.js";
-import { useMode } from "../components/ThemeProvider.jsx";
 
 export default function AboutPage() {
-  const { mode } = useMode();
   const { profile, journey } = portfolio;
   const shouldReduceMotion = useReducedMotion();
-  const copy = modeCopy[mode];
 
   return (
     <main className="about-page">
@@ -16,7 +12,7 @@ export default function AboutPage() {
         <div className="about-copy">
           <p className="eyebrow">A little about me</p>
           <h1 id="about-title">Good work starts with understanding people.</h1>
-          <p>{copy.about}</p>
+          <p>{profile.bio}</p>
           <p className="fun-fact"><strong>Family fun fact:</strong> {profile.familyFunFact}</p>
           <div className="highlight-grid">
             <div><strong>70%</strong><span>better understanding of AI-generated pages</span></div>
