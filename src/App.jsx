@@ -4,6 +4,7 @@ import { useMode, useTheme } from "./components/ThemeProvider.jsx";
 import { trackEvent } from "./lib/analytics.js";
 import portfolio from "./data/portfolio.json";
 import HomePage from "./pages/HomePage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
@@ -20,7 +21,7 @@ function Layout() {
       <header className="site-header">
         <Link className="wordmark" to="/" aria-label="Techienuru home">Techienuru<span>.</span></Link>
         <nav aria-label="Main navigation">
-          <a href="/#about">About</a>
+          <Link to="/about">About</Link>
           <a href="/#experience">Experience</a>
           <a href="/#skills">Skills</a>
           <a href="/#projects">Projects</a>
@@ -41,6 +42,7 @@ function Layout() {
       </header>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/projects/:slug" element={<ProjectPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

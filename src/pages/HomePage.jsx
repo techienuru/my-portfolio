@@ -6,23 +6,7 @@ import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
 import ContactSection from "../components/ContactSection.jsx";
 import { trackEvent } from "../lib/analytics.js";
-
-const modeCopy = {
-  frontend: {
-    title: "I build clear, useful web experiences.",
-    tagline: "Frontend Developer",
-    summary: "I turn complex product needs into approachable interfaces that help people get things done.",
-    about: "I’m a Frontend Developer with experience improving ERP, CRM, and subscription products. At Dotmac Technology, I’ve made customer search faster, reduced data entry errors, and helped people understand AI-generated pages.",
-    skillGroups: ["Frontend", "Backend", "Databases", "Other"],
-  },
-  automation: {
-    title: "I make busy work simpler with automation.",
-    tagline: "AI Automation Engineer",
-    summary: "I connect tools and build practical workflows that reduce manual work and help teams respond faster.",
-    about: "I’m an AI Automation Engineer who builds useful workflows with Make, n8n, Airtable, and connected business tools. My projects include AI-powered support ticket triage, social media alerts, employee leave management, and crypto price monitoring.",
-    skillGroups: ["Automation", "Other", "Frontend"],
-  },
-};
+import modeCopy from "../data/modeCopy.js";
 
 const skillIcons = {
   React: Code2,
@@ -67,7 +51,7 @@ function getCertificateDateValue(date) {
 
 export default function HomePage() {
   const { mode } = useMode();
-  const { profile, projects, experience, skills, certifications, journey } = portfolio;
+  const { profile, projects, experience, skills, certifications } = portfolio;
   const orderedCertifications = [...certifications].sort((a, b) => getCertificateDateValue(b.date) - getCertificateDateValue(a.date));
   const copy = modeCopy[mode];
   const [projectFilter, setProjectFilter] = useState(mode === "automation" ? "Automation" : "Frontend");
@@ -92,42 +76,6 @@ export default function HomePage() {
         <div className="hero-visual">
           <img className="hero-portrait" src={profile.photo} alt={`${profile.name}, also known as ${profile.handle}`} />
         </div>
-      </section>
-
-      <section className="about-section section-wrap" id="about">
-        <img className="profile-photo" src={profile.photo} alt={`${profile.name}, also known as ${profile.handle}`} />
-        <div className="about-copy">
-          <p className="eyebrow">A little about me</p>
-          <h2>Good work starts with understanding people.</h2>
-          <p>{copy.about}</p>
-          <p className="fun-fact"><strong>Family fun fact:</strong> {profile.familyFunFact}</p>
-          <div className="highlight-grid">
-            <div><strong>70%</strong><span>better understanding of AI-generated pages</span></div>
-            <div><strong>10+ hrs</strong><span>manual triage saved each week by an automation project</span></div>
-            <div><strong>90%</strong><span>fewer inventory data-entry errors</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-wrap content-section journey-section" id="journey">
-        <div className="section-heading"><p className="eyebrow">The path so far</p><h2>My tech journey</h2><p className="section-intro">From finding web development during school to building products and workflows with teams.</p></div>
-        <ol className="journey-list">
-          {journey.map((milestone, index) => (
-            <motion.li
-              className="journey-item"
-              key={`${milestone.period}-${milestone.title}`}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.35, delay: index * 0.06 }}
-            >
-              <span className="journey-marker" aria-hidden="true" />
-              <p className="journey-period">{milestone.period}</p>
-              <h3>{milestone.title}</h3>
-              <p>{milestone.description}</p>
-            </motion.li>
-          ))}
-        </ol>
       </section>
 
       <section className="section-wrap content-section" id="experience">
