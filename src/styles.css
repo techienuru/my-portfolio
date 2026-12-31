@@ -49,6 +49,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #4c8a73; outline-offs
 .section-wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
 .hero { min-height: 520px; padding-block: 5rem; display: grid; grid-template-columns: 1.4fr .8fr; gap: 4rem; align-items: center; }
 .hero-copy { max-width: 680px; }
+.hero-copy-rotation h1 { animation: hero-title-highlight .85s ease-out both; }
+@keyframes hero-title-highlight {
+  0% { color: #37835e; text-shadow: 0 0 18px rgb(55 131 94 / 24%); }
+  100% { color: var(--ink); text-shadow: 0 0 0 transparent; }
+}
 .hero-spotlight { position: absolute; z-index: 2; right: 1rem; bottom: 1rem; }
 .hero-spotlight-toggle { position: relative; display: grid; width: 3.6rem; height: 3.6rem; place-items: center; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--ink); box-shadow: 0 10px 28px rgb(21 51 51 / 20%); cursor: pointer; }
 .hero-spotlight-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -213,6 +218,7 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
   .case-media .case-image { max-height: 380px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-copy-rotation h1 { animation: none; }
   .hero-spotlight-ring-progress { animation: none; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

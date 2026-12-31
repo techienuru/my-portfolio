@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Braces, Code2, Database, GitBranch, KeyRound, Layers, Pause, Play, Server, Smartphone, Sparkles, Workflow } from "lucide-react";
 import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
@@ -82,17 +82,20 @@ export default function HomePage() {
     <main className="landing-page">
       <section className="hero section-wrap" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <motion.div
-            className="hero-copy-rotation"
-            key={mode}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
-          >
-            <p className="eyebrow">{copy.tagline} · Abuja, Nigeria</p>
-            <h1 id="hero-title">{copy.title}</h1>
-            <p className="hero-summary">{copy.summary}</p>
-          </motion.div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              className="hero-copy-rotation"
+              key={mode}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.38, ease: "easeOut" }}
+            >
+              <p className="eyebrow">{copy.tagline} · Abuja, Nigeria</p>
+              <h1 id="hero-title">{copy.title}</h1>
+              <p className="hero-summary">{copy.summary}</p>
+            </motion.div>
+          </AnimatePresence>
           <div className="hero-actions">
             <a className="button button-primary" href="#contact">Let’s work together</a>
             <details className="cv-download-picker">
