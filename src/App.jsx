@@ -1,4 +1,5 @@
-import { Link, Route, Routes } from "react-router";
+import { Link, Route, Routes, useLocation } from "react-router";
+import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./components/ThemeProvider.jsx";
 import { trackEvent } from "./lib/analytics.js";
@@ -10,16 +11,39 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 function Layout() {
   const { theme, setTheme } = useTheme();
+  const location = useLocation();
+  const [activeSection, setActiveSection] = useState("");
+
+  useEffect(() => {
+    if (location.pathname !== "/") {
+      setActiveSection(location.pathname === "/about" ? "about" : "");
+      return undefined;
+    }
+
+    const sections = ["experience", "skills", "projects", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSections = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((first, second) => second.intersectionRatio - first.intersectionRatio);
+      if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
+    }, { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
   return (
     <div className="site-shell">
       <header className="site-header">
         <Link className="wordmark" to="/" aria-label="Techienuru home">Techienuru<span>.</span></Link>
         <nav aria-label="Main navigation">
-          <Link to="/about">About</Link>
-          <a href="/#experience">Experience</a>
-          <a href="/#skills">Skills</a>
-          <a href="/#projects">Projects</a>
-          <a href="/#contact">Contact</a>
+          <Link to="/about" aria-current={activeSection === "about" ? "page" : undefined}>About</Link>
+          <a href="/#experience" aria-current={activeSection === "experience" ? "location" : undefined}>Experience</a>
+          <a href="/#skills" aria-current={activeSection === "skills" ? "location" : undefined}>Skills</a>
+          <a href="/#projects" aria-current={activeSection === "projects" ? "location" : undefined}>Projects</a>
+          <a href="/#contact" aria-current={activeSection === "contact" ? "location" : undefined}>Contact</a>
           <button
             className="theme-toggle"
             type="button"

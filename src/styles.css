@@ -35,12 +35,14 @@ a { color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible { outline: 3px solid #4c8a73; outline-offset: 3px; }
 
-.site-shell { min-height: 100vh; }
-.site-header { height: 76px; padding: 0 clamp(1.25rem, 6vw, 6rem); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.site-shell { min-height: 100vh; padding-top: 5.5rem; }
+.site-header { position: fixed; z-index: 30; top: 1rem; left: 50%; width: min(1120px, calc(100% - 2.5rem)); min-height: 60px; padding: .55rem .75rem .55rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transform: translateX(-50%); border: 1px solid color-mix(in srgb, var(--line) 78%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--surface) 82%, transparent); box-shadow: 0 12px 34px rgb(12 40 36 / 12%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .wordmark { text-decoration: none; font-weight: 800; font-size: 1.2rem; letter-spacing: -.04em; }
 .wordmark span { color: #37835e; }
-.site-header nav { display: flex; gap: 1.5rem; align-items: center; }
-.site-header nav a { text-decoration: none; font-size: .92rem; }
+.site-header nav { display: flex; gap: .25rem; align-items: center; }
+.site-header nav a { padding: .65rem .8rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .88rem; transition: color .2s ease, background-color .2s ease; }
+.site-header nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--line) 50%, transparent); }
+.site-header nav a[aria-current="page"], .site-header nav a[aria-current="location"] { color: #173b2a; background: var(--accent); font-weight: 700; }
 .theme-toggle { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
 .section-wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
 .hero { min-height: 520px; padding-block: 5rem; display: grid; grid-template-columns: 1.4fr .8fr; gap: 4rem; align-items: center; }
@@ -165,8 +167,8 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
 .case-tools .tool-list { margin-bottom: 0; }
 
 @media (max-width: 760px) {
-  .site-header { min-height: 66px; height: auto; padding-block: .65rem; gap: .5rem; }
-  .site-header nav { gap: .55rem; flex-wrap: wrap; justify-content: flex-end; }
+  .site-header { width: calc(100% - 1.5rem); min-height: 58px; padding: .45rem .55rem .45rem .9rem; gap: .5rem; }
+  .site-header nav { gap: 0; flex-wrap: wrap; justify-content: flex-end; }
   .hero { min-height: auto; padding-block: 3.5rem; grid-template-columns: 1fr; gap: 2rem; }
   .hero-visual { justify-self: center; width: min(82%, 320px); }
   .about-section { grid-template-columns: 1fr; gap: 2rem; }
@@ -177,9 +179,9 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
 }
 @media (max-width: 520px) {
   .site-header { padding-inline: 1rem; }
-  .site-header { align-items: flex-start; }
-  .site-header nav { max-width: 78%; gap: .45rem; }
-  .site-header nav > a { font-size: .78rem; }
+  .site-header { align-items: center; }
+  .site-header nav { max-width: 78%; gap: 0; }
+  .site-header nav > a { padding: .55rem .45rem; font-size: .72rem; }
   .section-wrap { width: min(100% - 2rem, 1120px); }
   .project-grid { grid-template-columns: 1fr; }
   .project-card-copy > p:not(.eyebrow) { min-height: auto; }
@@ -254,7 +256,7 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
 }
 
 .landing-page > .hero {
-  min-height: calc(100svh - 76px);
+  min-height: calc(100svh - 5.5rem);
   padding-block: clamp(3rem, 7vh, 5rem);
 }
 
@@ -268,7 +270,7 @@ h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.02; letter
   }
 
   .landing-page > .hero {
-    min-height: calc(100svh - 66px);
+    min-height: calc(100svh - 5.5rem);
     padding-block: clamp(2.5rem, 7vh, 4rem);
   }
 }
