@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "framer-motion";
+import { Braces, Code2, Database, GitBranch, KeyRound, Layers, Server, Smartphone, Sparkles, Workflow } from "lucide-react";
 import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
 import ContactSection from "../components/ContactSection.jsx";
@@ -21,6 +22,33 @@ const modeCopy = {
     about: "I’m an AI Automation Engineer who builds useful workflows with Make, n8n, Airtable, and connected business tools. My projects include AI-powered support ticket triage, social media alerts, employee leave management, and crypto price monitoring.",
     skillGroups: ["Automation", "Other", "Frontend"],
   },
+};
+
+const skillIcons = {
+  React: Code2,
+  JavaScript: Braces,
+  "Tailwind CSS": Layers,
+  Bootstrap: Layers,
+  HTML: Code2,
+  CSS: Layers,
+  Shadcn: Layers,
+  "Node.js": Server,
+  PHP: Code2,
+  "Express.js": Server,
+  MySQL: Database,
+  MongoDB: Database,
+  PostgreSQL: Database,
+  Make: Workflow,
+  n8n: Workflow,
+  Zapier: Workflow,
+  Airtable: Layers,
+  Vapi: Sparkles,
+  "REST APIs": Code2,
+  JWT: KeyRound,
+  Git: GitBranch,
+  "AI integrations": Sparkles,
+  "Responsive design": Smartphone,
+  OOP: Braces,
 };
 
 function getCertificatePreviewUrl(url) {
@@ -115,7 +143,17 @@ export default function HomePage() {
       <section className="section-wrap content-section" id="skills">
         <div className="section-heading"><p className="eyebrow">Skills & learning</p><h2>Tools I work with</h2></div>
         <div className="skills-grid">
-          {copy.skillGroups.map((group) => <article className="skill-card" key={group}><h3>{group}</h3><ul className="tool-list">{skills[group].map((skill) => <li key={skill}>{skill}</li>)}</ul></article>)}
+          {copy.skillGroups.map((group) => (
+            <article className="skill-card" key={group}>
+              <h3>{group}</h3>
+              <ul className="skill-tiles">
+                {skills[group].map((skill) => {
+                  const Icon = skillIcons[skill] ?? Code2;
+                  return <li className="skill-tile" key={skill}><Icon size={16} aria-hidden="true" /><span>{skill}</span></li>;
+                })}
+              </ul>
+            </article>
+          ))}
         </div>
         <div className="certifications">
           <div className="certifications-heading">
