@@ -139,7 +139,7 @@
     {
       "slug": "shurah-discounts",
       "title": "Shurah Super Store Discount Feature",
-      "type": "Frontend",
+      "type": "Fullstack",
       "summary": "Discount management for a retail inventory app, with live POS discounts and audit trails.",
       "impact": "Reduced manual reconciliation by 80%.",
       "tools": ["PHP", "MySQL", "Bootstrap", "JavaScript", "jQuery", "DataTables", "Select2"],
@@ -217,29 +217,15 @@
     "Other": ["REST APIs", "JWT", "Git", "AI integrations", "Responsive design", "OOP"]
   },
   "certifications": [
-    { "name": "8-month Full Stack Web Development Training", "issuer": "Darey.io", "date": "2025" },
-    { "name": "No-code/Low-code AI Automation Bootcamp", "issuer": "Loubby AI", "date": "Oct 2025" },
-    { "name": "3MTT Programme Certificate", "issuer": "Federal Ministry of Communication, Innovation and Digital Economy", "date": "Dec 2025" },
-    { "name": "Digital For All Challenge 2.0", "issuer": "Tech4Dev", "date": "Aug 2025" }
-  ],
-  "resumeProfiles": {
-    "Frontend": {
-      "experience": ["Dotmac Technology", "HNG Tech"],
-      "projects": ["ai-quiz-app", "shurah-discounts", "cinetechnuru", "projecthub"],
-      "skills": ["React", "JavaScript", "Tailwind CSS", "Bootstrap", "HTML", "CSS", "Shadcn", "Responsive design", "Git", "REST APIs"],
-      "certifications": ["8-month Full Stack Web Development Training", "3MTT Programme Certificate", "Digital For All Challenge 2.0"]
-    },
-    "Automation": {
-      "experience": ["Dotmac Technology"],
-      "projects": ["customer-issue-tracker", "social-media-monitoring", "employee-pto-management", "crypto-price-monitoring"],
-      "skills": ["Make", "n8n", "Zapier", "Airtable", "Vapi", "AI integrations", "REST APIs"],
-      "certifications": ["No-code/Low-code AI Automation Bootcamp"]
-    },
-    "Fullstack": {
-      "experience": ["Dotmac Technology", "Nigeria Disability Tech Summit", "HNG Tech"],
-      "projects": ["projecthub", "cinetechnuru", "unity-bookstore", "learning-management-system"],
-      "skills": ["React", "JavaScript", "Tailwind CSS", "Bootstrap", "HTML", "CSS", "Node.js", "PHP", "Express.js", "MySQL", "MongoDB", "PostgreSQL", "REST APIs", "JWT", "Git", "Responsive design", "OOP"],
-      "certifications": ["8-month Full Stack Web Development Training", "3MTT Programme Certificate", "Digital For All Challenge 2.0"]
-    }
-  }
+    { "name": "ATF AI Challenge - Learning Phase", "issuer": "African Technology Forum", "date": "Dec 2026", "url":"https://drive.google.com/file/d/1sk3U8l91-zmcx0yqpGEA5NF_BI0nGon6/view?usp=drive_link" },
+    { "name": "Volunteer Software Engineer", "issuer": "NDTS", "date": "Dec 2026", "url":"https://drive.google.com/file/d/1UYuJ5MPbgIllCkuoVHqVLmqTzoDDRDaL/view?usp=sharing" },
+    { "name": "HNG 15 Internship", "issuer": "HNG Tech", "date": "Nov 2026", "url":"https://drive.google.com/file/d/1_CtuIuFjHOJNWdSsViu53fTUHvJiqm8o/view?usp=sharing" },
+    { "name": "3MTT Programme Certificate", "issuer": "Federal Ministry of Communication, Innovation and Digital Economy", "date": "Dec 2025", "url":"https://drive.google.com/file/d/1ElznjWmtHtCDmWE8Bb8YZfUbbKtB45RQ/view?usp=drive_link" },
+    { "name": "No-code/Low-code AI Automation Bootcamp", "issuer": "Loubby AI", "date": "Oct 2025", "url":"https://drive.google.com/file/d/1CaQM-wQmC0izVI--EFu7LJMIBpvcPL01/view?usp=sharing" },
+    { "name": "Digital For All Challenge 2.0", "issuer": "Tech4Dev", "date": "June 2025", "url":"https://drive.google.com/file/d/1RWRlxCtsfVOSWASa5tlY6-CWdS7Wok3Z/view?usp=sharing" },
+    { "name": "Productivity with Generative AI", "issuer": "Microsoft and LinkedIn", "date": "Apr 2025", "url":"https://drive.google.com/file/d/1NI1V57IE0ZtH7JDfsv3dAZg8uJZWo-Hb/view?usp=drive_link" },
+    { "name": "Career Essential in Generative AI", "issuer": "Microsoft and LinkedIn", "date": "Mar 2025", "url":"https://drive.google.com/file/d/1sMcuILguLZEa2l3X6AaS1ZKMhVagLrnR/view?usp=drive_link" },
+    { "name": "English for IT 1", "issuer": "Cisco", "date": "Oct 2024", "url":"https://drive.google.com/file/d/1HsGsrTYohfsGfbcR5JLlV7U32fFdOK-O/view?usp=sharing" },
+    { "name": "English for IT 2", "issuer": "Cisco", "date": "Oct 2024", "url":"https://drive.google.com/file/d/13qeM7J0zkhQaei6D8Tz7Jx4FZub1QT63/view?usp=sharing" }
+  ]
 }

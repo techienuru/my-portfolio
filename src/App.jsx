@@ -20,12 +20,11 @@ function Layout() {
       <header className="site-header">
         <Link className="wordmark" to="/" aria-label="Techienuru home">Techienuru<span>.</span></Link>
         <nav aria-label="Main navigation">
-          <Link to="/#about">About</Link>
-          <Link to="/#experience">Experience</Link>
-          <Link to="/#skills">Skills</Link>
-          <Link to="/#resume">Resume</Link>
-          <Link to="/#projects">Projects</Link>
-          <Link to="/#contact">Contact</Link>
+          <a href="/#about">About</a>
+          <a href="/#experience">Experience</a>
+          <a href="/#skills">Skills</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#contact">Contact</a>
           <div className="mode-control" aria-label="Hire Me mode">
             <button type="button" aria-pressed={mode === "frontend"} onClick={() => selectMode("frontend")}>Frontend</button>
             <button type="button" aria-pressed={mode === "automation"} onClick={() => selectMode("automation")}>Automation</button>

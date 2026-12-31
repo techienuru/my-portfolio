@@ -4,7 +4,7 @@
 ---
 
 ## Overview
-A highly differentiated personal portfolio website built with React, Tailwind CSS, and Shadcn/UI. Unlike typical developer portfolios that are static brochures, this is a **living, interactive product** — with a cinematic scroll storytelling experience, role-based content switching, a live automation demo, an interactive resume, project case study pages, and a private dashboard for full content management. Data is stored in a local JSON file with Firebase used immediately for analytics, and full Firebase Firestore migration planned post-v1.
+A highly differentiated personal portfolio website built with React, Tailwind CSS, and Shadcn/UI. Unlike typical developer portfolios that are static brochures, this is a **living, interactive product** — with a cinematic scroll storytelling experience, role-based content switching, a live automation demo, project case study pages, and a private dashboard for full content management. Data is stored in a local JSON file with Firebase used immediately for analytics, and full Firebase Firestore migration planned post-v1.
 
 ---
 
@@ -24,7 +24,6 @@ A dynamic, story-driven portfolio that:
 - Tells your journey cinematically as visitors scroll — not just lists facts
 - Switches content intelligently based on whether the visitor cares about frontend or automation work
 - Lets visitors experience your automation skills live — not just read about them
-- Gives recruiters a filterable, interactive resume that restructures itself around their role
 - Showcases projects as full case studies with depth and results
 - Tracks exactly who visits, what they look at, and how long they stay
 - Is fully managed through a private dashboard — no code changes ever needed after launch
@@ -40,14 +39,7 @@ A dedicated interactive section where visitors can trigger a real automation wor
 
 ---
 
-### 2. Interactive Resume
-A dedicated resume section that restructures itself based on the visitor's role interest. Three filter buttons — **Frontend**, **Automation**, **Fullstack** — dynamically show and hide relevant experience entries, projects, skills, and certifications. A recruiter hiring for a frontend role sees only frontend-relevant content. An automation client sees only automation work. Everything animates smoothly between states.
-
-**What makes it unique:** It does what Teal HQ does for job applications — but live, in real time, for every visitor, automatically.
-
----
-
-### 3. Project Case Study Pages
+### 2. Project Case Study Pages
 Every project gets its own dedicated route and full case study page — not just a card with a GitHub link. Each case study tells the complete story:
 - **Overview** — what the project is in one paragraph
 - **Problem** — what was broken or missing before it existed
@@ -61,21 +53,21 @@ Every project gets its own dedicated route and full case study page — not just
 
 ---
 
-### 4. Visitor Analytics Dashboard
+### 3. Visitor Analytics Dashboard
 Firebase is integrated immediately — not waiting for post-v1 — specifically to power a visitor analytics section inside the private dashboard. Tracks:
 - Total portfolio visits (daily, weekly, all-time)
 - Which sections visitors scroll to
 - Which projects get the most clicks
-- Which links (GitHub, Live URL, CV download) get clicked
+- Which project and social links get clicked
 - Referrer source (LinkedIn, direct, job board)
 
-This gives real data on what's working — which projects attract attention, which CV version is driving traffic, and how long visitors are staying.
+This gives real data on what's working — which projects attract attention and how long visitors are staying.
 
 **What makes it unique:** Most developers have no idea if anyone is even looking at their portfolio. This turns it into a feedback loop.
 
 ---
 
-### 5. "Hire Me" Mode Toggle
+### 4. "Hire Me" Mode Toggle
 A persistent toggle — visible in the navigation — that switches the entire portfolio between two targeted experiences:
 
 | | Frontend Mode | Automation Mode |
@@ -97,7 +89,7 @@ The toggle state is saved in localStorage so it persists across page refreshes. 
 ### 1. Hero
 - Full name, current job title (switches with Hire Me mode)
 - One-line personal tagline (switches with Hire Me mode)
-- CTA buttons: View Projects, Try Live Demo, Download CV
+- CTA buttons: View Projects, Try Live Demo, Get in Touch
 - Social links: GitHub, LinkedIn, Twitter/X
 - Hire Me mode toggle (Frontend | Automation)
 - Light/dark mode toggle
@@ -132,34 +124,28 @@ The toggle state is saved in localStorage so it persists across page refreshes. 
 - Visitor receives a personalized welcome email
 - Short explanation of what just happened under the hood
 
-### 5. Interactive Resume
-- Role filter buttons: Frontend | Automation | Fullstack
-- Smooth animated content switch per filter
-- Shows: relevant experience, projects, skills, certifications
-- Download CV button (downloads the version matching the active filter)
-
-### 6. Experience
+### 5. Experience
 - Company name, role, type, duration, location
 - Summary paragraph
 - Metric-driven bullet point highlights
 - Expandable/collapsible per entry
 
-### 7. Projects (Grid + Case Studies)
+### 6. Projects (Grid + Case Studies)
 - Filterable grid: All | Frontend | Automation | Fullstack
 - Each card: thumbnail, name, short description, tech tags, links
 - Featured projects shown prominently
 - Each project links to its own full case study page
 
-### 8. Skills
+### 7. Skills
 - Grouped by category: Languages, Frameworks, Databases, Automation Tools, Tools & Concepts
 - Each skill shows name and proficiency level
 - Switches highlighted skills based on Hire Me mode
 
-### 9. Certifications
+### 8. Certifications
 - Certificate name, issuing body, date
 - Optional image or external link
 
-### 10. Contact
+### 9. Contact
 - Contact form: name, email, message
 - Direct email link
 - Social links
@@ -184,7 +170,7 @@ The toggle state is saved in localStorage so it persists across page refreshes. 
 - Total visits: daily, weekly, all-time chart (Firebase data)
 - Top sections visited
 - Top projects clicked
-- Top links clicked (GitHub, live URL, CV)
+- Top project and social links clicked
 - Referrer breakdown
 
 ### Manage Hire Me Modes
@@ -195,7 +181,6 @@ The toggle state is saved in localStorage so it persists across page refreshes. 
 
 ### Manage Hero
 - Edit name, titles, tagline
-- Upload CV file
 - Update social links
 
 ### Manage About
@@ -248,12 +233,10 @@ The toggle state is saved in localStorage so it persists across page refreshes. 
 - Cinematic scroll storytelling for Tech Journey section
 - Hire Me mode toggle — switches entire portfolio between Frontend and Automation experience
 - Live automation demo — visitor triggers a real Make.com/n8n workflow
-- Interactive resume — role-based filter restructures content dynamically
 - Project case study pages — full story per project with own route
 - Project grid with tag filtering
 - Featured projects highlight reel
 - Smooth Framer Motion animations throughout
-- Downloadable CV (version matches active Hire Me mode)
 - Working contact form
 
 ### Dashboard
@@ -299,7 +282,6 @@ src/
 │   │   ├── About.jsx
 │   │   ├── TechJourney.jsx
 │   │   ├── LiveDemo.jsx
-│   │   ├── InteractiveResume.jsx
 │   │   ├── Experience.jsx
 │   │   ├── Projects.jsx
 │   │   ├── Skills.jsx

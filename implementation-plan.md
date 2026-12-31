@@ -51,24 +51,21 @@ Build a responsive public portfolio for Nurudeen Ibrahim Shehu that gives equal 
 
 **Done when:** Recruiters can quickly scan work or explore full project stories.
 
-## Phase 4 — Interactive Features
+## Phase 4 — Contact Form
 
-1. Build the Interactive Resume section.
-2. Add Frontend, Automation, and Fullstack resume filters.
-3. Show the matching experience, projects, skills, and certifications for each filter.
-4. Connect each filter to the correct downloadable CV file.
-5. Build the contact form and connect it to Web3Forms with the access key stored in a local environment file.
+1. Build the contact form with clear validation and status messages.
+2. Connect the form to Web3Forms using the access key from an environment variable.
 
-**Done when:** The interactive areas are clear, useful, and do not promise a real automation that is not connected yet.
+**Done when:** Visitors can submit a contact message and receive a clear success or error notification.
 
 ## Phase 5 — Analytics, Quality, and Launch
 
 1. Add Firebase Analytics.
-2. Track page views, project clicks, CV downloads, social-link clicks, and mode selection.
+2. Track page views, project clicks, social-link clicks, and mode selection.
 3. Check every page on small mobile, tablet, laptop, and large desktop screens.
 4. Check keyboard navigation, readable contrast, labels, and visible focus states.
 5. Improve image sizes and loading speed.
-6. Test every route, filter, link, download, and form submission.
+6. Test every route, filter, link, and form submission.
 7. Add a custom page title, description, social-sharing image, and favicon.
 8. Deploy to Vercel and test the live site.
 
@@ -87,5 +84,5 @@ Only begin after the public portfolio is launched and the data is moved from loc
 
 ## Suggested Build Order
 
-Start with Phases 0–2. They establish the message, structure, and visual experience. Then complete projects and case studies before adding the resume, preview demo, analytics, and launch polish.
+Start with Phases 0–2. They establish the message, structure, and visual experience. Then complete projects and case studies before adding the preview demo, analytics, and launch polish.
 

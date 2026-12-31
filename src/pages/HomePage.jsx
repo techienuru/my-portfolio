@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import portfolio from "../data/portfolio.json";
 import { useMode } from "../components/ThemeProvider.jsx";
-import InteractiveResume from "../components/InteractiveResume.jsx";
 import ContactSection from "../components/ContactSection.jsx";
 import { trackEvent } from "../lib/analytics.js";
 
@@ -24,13 +23,62 @@ const modeCopy = {
   },
 };
 
+function getCertificatePreviewUrl(url) {
+  const fileId = url?.match(/\/file\/d\/([^/]+)/)?.[1];
+  return fileId ? `https://drive.google.com/file/d/${fileId}/preview` : null;
+}
+
+function getCertificateDateValue(date) {
+  const year = Number(date?.match(/\d{4}/)?.[0]);
+  if (!year) return Number.NEGATIVE_INFINITY;
+
+  const monthName = date.match(/^[A-Za-z]+/)?.[0]?.toLowerCase();
+  const months = { jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8, sep: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12 };
+  return year * 12 + (months[monthName] ?? 0);
+}
+
 export default function HomePage() {
   const { mode } = useMode();
   const { profile, projects, experience, skills, certifications, journey } = portfolio;
+  const orderedCertifications = [...certifications].sort((a, b) => getCertificateDateValue(b.date) - getCertificateDateValue(a.date));
   const copy = modeCopy[mode];
   const [projectFilter, setProjectFilter] = useState(mode === "automation" ? "Automation" : "Frontend");
+  const certificationTrack = useRef(null);
+  const [certificationScroll, setCertificationScroll] = useState({ previous: false, next: true });
   const shouldReduceMotion = useReducedMotion();
   useEffect(() => setProjectFilter(mode === "automation" ? "Automation" : "Frontend"), [mode]);
+  useEffect(() => {
+    const track = certificationTrack.current;
+    if (!track) return undefined;
+
+    const updateScrollButtons = () => {
+      setCertificationScroll({
+        previous: track.scrollLeft > 1,
+        next: track.scrollLeft + track.clientWidth < track.scrollWidth - 1,
+      });
+    };
+
+    updateScrollButtons();
+    track.addEventListener("scroll", updateScrollButtons, { passive: true });
+    window.addEventListener("resize", updateScrollButtons);
+    return () => {
+      track.removeEventListener("scroll", updateScrollButtons);
+      window.removeEventListener("resize", updateScrollButtons);
+    };
+  }, [certifications.length]);
+
+  function scrollCertifications(direction) {
+    const track = certificationTrack.current;
+    const firstCard = track?.querySelector("li");
+    if (!track || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({
+      left: direction * (firstCard.getBoundingClientRect().width + gap),
+      behavior: shouldReduceMotion ? "auto" : "smooth",
+    });
+  }
+
   const visibleProjects = projectFilter === "All" ? projects : projects.filter((project) => project.type === projectFilter);
 
   return (
@@ -101,10 +149,32 @@ export default function HomePage() {
         <div className="skills-grid">
           {copy.skillGroups.map((group) => <article className="skill-card" key={group}><h3>{group}</h3><ul className="tool-list">{skills[group].map((skill) => <li key={skill}>{skill}</li>)}</ul></article>)}
         </div>
-        <div className="certifications"><h3>Certifications</h3><ul>{certifications.map((cert) => <li key={cert.name}><strong>{cert.name}</strong><span>{cert.issuer} · {cert.date}</span></li>)}</ul></div>
+        <div className="certifications">
+          <div className="certifications-heading">
+            <h3>Certifications</h3>
+            <div className="certification-controls" role="group" aria-label="Browse certifications">
+              <button type="button" aria-label="Previous certificates" onClick={() => scrollCertifications(-1)} disabled={!certificationScroll.previous}>← Previous</button>
+              <button type="button" aria-label="Next certificates" onClick={() => scrollCertifications(1)} disabled={!certificationScroll.next}>Next →</button>
+            </div>
+          </div>
+          <ul ref={certificationTrack} id="certifications-list" tabIndex="0" aria-label="Certifications. Scroll horizontally to view each certificate.">{orderedCertifications.map((cert) => (
+            <li key={cert.name}>
+              {getCertificatePreviewUrl(cert.url) && (
+                <iframe
+                  className="certificate-preview"
+                  src={getCertificatePreviewUrl(cert.url)}
+                  title={`Preview of ${cert.name}`}
+                  loading="lazy"
+                  allowFullScreen
+                />
+              )}
+              <strong>{cert.name}</strong>
+              <span>{cert.issuer} · {cert.date}</span>
+              {cert.url && <a className="certificate-link" href={cert.url} target="_blank" rel="noreferrer">Open certificate ↗</a>}
+            </li>
+          ))}</ul>
+        </div>
       </section>
-
-      <InteractiveResume />
 
       <section className="section-wrap content-section project-preview" id="projects">
         <div className="section-heading"><p className="eyebrow">Proof of work</p><h2>Projects built to be useful</h2><p className="section-intro">Browse all work or narrow the list by project type.</p></div>
