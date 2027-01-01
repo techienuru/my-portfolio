@@ -79,7 +79,6 @@ function Layout() {
           }}
         >
           <ArrowUp size={18} aria-hidden="true" />
-          <span>Back to top</span>
         </button>
       )}
       <footer className="site-footer">

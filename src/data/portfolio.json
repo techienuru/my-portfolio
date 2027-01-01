@@ -166,6 +166,66 @@
       "image": "/assets/project-screenshots/software-dev/Project Shot - LMS.png",
       "liveUrl": "http://learningms.infinityfreeapp.com",
       "repositoryUrl": "https://github.com/techienuru/Learning-Management-Systems"
+    },
+    {
+      "slug": "jobbridge",
+      "title": "JobBridge",
+      "type": "Fullstack",
+      "summary": "A microtask marketplace where people can find paid tasks and businesses can post quick jobs.",
+      "tools": ["JavaScript", "TypeScript", "PostgreSQL"],
+      "image": "/assets/project-screenshots/project-preview.svg",
+      "liveUrl": "https://microtask-market.vercel.app",
+      "repositoryUrl": "https://github.com/techienuru/JobBridge"
+    },
+    {
+      "slug": "mssn-nsuk",
+      "title": "MSSN NSUK Chapter Website",
+      "type": "Fullstack",
+      "summary": "A chapter website for news, events, executive profiles, and member resources.",
+      "tools": ["PHP", "JavaScript", "SCSS"],
+      "image": "/assets/project-screenshots/project-preview.svg",
+      "liveUrl": "https://mssnnsuk.infinityfreeapp.com/",
+      "repositoryUrl": "https://github.com/techienuru/MSSN"
+    },
+    {
+      "slug": "project-management-system",
+      "title": "Final-Year Project Management System",
+      "type": "Fullstack",
+      "summary": "A platform for students to propose topics and submit projects, with supervisor review and approvals.",
+      "tools": ["PHP", "MySQL", "JavaScript", "Bootstrap", "TinyMCE"],
+      "image": "/assets/project-screenshots/project-preview.svg",
+      "liveUrl": "https://projectms.infinityfreeapp.com/",
+      "repositoryUrl": "https://github.com/techienuru/project-ms"
+    },
+    {
+      "slug": "ella-models",
+      "title": "Ella Models",
+      "type": "Frontend",
+      "summary": "A responsive website for a modelling agency.",
+      "tools": ["HTML", "CSS"],
+      "image": "/assets/project-screenshots/project-preview.svg",
+      "liveUrl": "https://ella-models.vercel.app/",
+      "repositoryUrl": "https://github.com/techienuru/ella-models"
+    },
+    {
+      "slug": "ur-favqs",
+      "title": "UR FavQS",
+      "type": "Frontend",
+      "summary": "A one-page portfolio website for a quantity surveyor, presenting services, projects, and skills.",
+      "tools": ["HTML", "CSS"],
+      "image": "/assets/project-screenshots/project-preview.svg",
+      "liveUrl": "https://urfavqs.netlify.app",
+      "repositoryUrl": "https://github.com/techienuru/ur-favqs"
+    },
+    {
+      "slug": "techienuru-portfolio",
+      "title": "Techienuru Portfolio",
+      "type": "Frontend",
+      "summary": "A personal portfolio for showcasing projects, experience, skills, and credentials, with project case studies and tech-stack filters.",
+      "tools": ["React", "Vite", "Tailwind CSS", "Framer Motion"],
+      "image": "/assets/project-screenshots/project-preview.svg",
+      "liveUrl": "https://techienuru.com.ng",
+      "repositoryUrl": "https://github.com/techienuru/my-portfolio"
     }
   ],
   "experience": [
